@@ -232,8 +232,8 @@ export function esConsultaMixta(mensaje) {
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
-  const dimensionInstalacion = (c) => /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?)\b/.test(c) && /\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|cuesta|cuestan|cobra|cobran|menos|menor|mas|barato|barata|caro|cara|costoso|costosa|economico|economica)\b/.test(c);
-  if (clausulas.some((c, i) => dimensionInstalacion(c) && clausulas.some((otra, j) => j !== i && esComparacionInformativa(otra)))) return true;
+  const mencionaInstalacion = (c) => /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable)\b/.test(c);
+  if (clausulas.some((c, i) => mencionaInstalacion(c) && (esComparacionInformativa(c) || clausulas.some((otra, j) => j !== i && esComparacionInformativa(otra))))) return true;
   const indiceComparacionPrincipal = clausulas.findIndex(esComparacionInformativa);
   return clausulas.some((clausula, indice) => {
     if (indice !== indiceComparacionPrincipal && /\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|valores|cotizacion|cotizaciones)\b(?:\s+(?:de|del|por|para)\s+[a-z]+(?:\s+[a-z]+){0,2}|\s+(?:total|mensual|anual|inicial|final|unitario|unitaria))\b/.test(clausula)) return true;
@@ -251,7 +251,7 @@ export function esComparacionInformativa(norm) {
   return clausulas.some((clausula) => {
     const subclausulas = clausula.split(/\b(?:que|cual)\b/);
     return subclausulas.some((sub, i) => {
-      const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan|costo|costos|costoso|costosa|costosos|costosas)\b/.test(sub);
+      const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan|costo|costos|coste|costes|costoso|costosa|costosos|costosas)\b/.test(sub);
       const interrogativa = i > 0 || /\bentre\b[^]*\bmas\b/.test(sub);
       return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
         || (contextoPrecio && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
