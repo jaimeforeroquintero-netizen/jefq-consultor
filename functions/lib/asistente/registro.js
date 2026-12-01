@@ -235,7 +235,7 @@ export function esConsultaMixta(mensaje) {
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula) && !esComparacionInformativa(clausula)) return true;
     const segundaConsulta = indice > 0 && clausula.split(' ').length >= 2
-      && /\b(?:cual|que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|incluye|incluyen|es|son|hay|cuenta|cuentan)\b/.test(clausula)
+      && /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|incluye|incluyen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula)
       && !/\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|barato|barata|economico|economica|menos|menor|sale|resulta)\b/.test(clausula);
     return segundaConsulta;
   });

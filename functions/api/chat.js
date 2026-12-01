@@ -284,6 +284,9 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     if (precioMixto && precioMixto.ruta === 'precio-servicio' && generalMixta.ruta === 'general') {
       return { reply: `${precioMixto.reply} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-ambas-dimensiones' };
     }
+    if (precioMixto && precioMixto.ruta === 'precio-servicio') {
+      return { reply: precioMixto.reply, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-precio-conservado' };
+    }
     return { ...generalMixta, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
   }
   const precio = await rutaPrecioServicio(snapshot, mensajeActual);
