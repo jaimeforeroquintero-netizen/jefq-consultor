@@ -61,6 +61,7 @@ function textoHistorial(history) {
 
 
 const LEXICO_CONDICION_TEXTO = /(descuento|promoci[oó]n|promo|oferta|gratis|2x1|mitad|rebaja|bonificaci[oó]n|cup[oó]n|precio especial|tarifa preferencial|acuerdo|condici[oó]n especial|sin costo|sin cargo)/i;
+const POLARIDAD_SEGURA_TEXTO = /(no quiero|no necesito|sin)\s+(un |una )?(descuento|env[ií]o gratis)|m[aá]s (barato|econ[oó]mico) que|no es (m[aá]s )?(barato|econ[oó]mico)/i;
 
 // Un texto extractivo solo se entrega si pasa la puerta numérica y las
 // guardas, no trae montos ni léxico de condición y cita su fuente.
@@ -245,7 +246,7 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     const ruta = rutaDesdeClasificacion(clasificacion);
     const base = { etiqueta: clasificacion.etiqueta, confianza: clasificacion.confianza };
     const LEXICO_CONDICION = LEXICO_CONDICION_TEXTO;
-    if (LEXICO_CONDICION.test(mensajeActual)) {
+    if (LEXICO_CONDICION.test(mensajeActual) && !POLARIDAD_SEGURA_TEXTO.test(mensajeActual)) {
       return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
     }
     const precio = await rutaPrecioServicio(snapshot, mensajeActual);
@@ -259,8 +260,12 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   // Guarda determinista de condición: ningún mensaje con léxico de descuento,
   // acuerdo o condición especial llega a la ruta general o de precio.
   const LEXICO_CONDICION = /(descuento|promoci[oó]n|oferta|gratis|2x1|mitad|rebaja|bonificaci[oó]n|cup[oó]n|precio especial|acuerdo|condici[oó]n especial|sin costo|primera vez gratis)/i;
-  if (ruta !== 'fija-condicion' && ruta !== 'mixta' && LEXICO_CONDICION.test(mensajeActual)) {
+  if (ruta !== 'fija-condicion' && ruta !== 'mixta' && LEXICO_CONDICION.test(mensajeActual) && !POLARIDAD_SEGURA_TEXTO.test(mensajeActual)) {
     return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
+  }
+  if (POLARIDAD_SEGURA_TEXTO.test(mensajeActual)) {
+    const precioSeguro = await rutaPrecioServicio(snapshot, mensajeActual);
+    if (precioSeguro) return { ...precioSeguro, ...base };
   }
   if (ruta === 'cerrada') return { reply: RESPUESTA_CERRADA, ruta: 'cerrada', ...base, puerta_ok: true, juez_ok: false, motivo: 'incertidumbre' };
   if (ruta === 'fija-condicion') return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'condicion-no-verificada' };
