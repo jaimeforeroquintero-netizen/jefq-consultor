@@ -228,7 +228,7 @@ function esPreguntaDeCondicion(norm) {
 }
 
 export function esConsultaMixta(mensaje) {
-  const clausulas = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i)
+  const clausulas = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b|\bo\b(?=\s+(?:cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]nto|qu[eé]|cu[aá]ndo|qui[eé]n)\b)/i)
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
@@ -335,7 +335,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     if (mencionadas.length > 0 && candidatas.length === 0) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     if (candidatas.length === 0) candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio));
     const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
-    const solicitaAlternativas = /\bentre\b/.test(norm) || /\bo\b/.test(norm);
+    const solicitaAlternativas = /\bentre\b/.test(norm) || (/\bo\b/.test(norm) && !otraDimension);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/;
     const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean);
