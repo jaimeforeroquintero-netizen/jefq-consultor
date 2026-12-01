@@ -235,17 +235,31 @@ export function seleccionarAfirmacion(mensaje, registro) {
   }
   const { campo, campos } = detectarCampo(norm);
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
-  const negacionCondicion = /\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
-    || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm);
-  const comparacionAcotada = /\bmas (?:barato|economico) que\b/.test(norm);
-  const condicionComercial = /\b(?:envio gratis|descuento|sin cargos|sin tarjeta|barato|economico)\b/.test(norm)
-    && !negacionCondicion && !comparacionAcotada;
+  const comparacionInformativa = /\bque (?:servicio|producto|opcion) es mas (?:barato|economico)\b/.test(norm);
+  const condicionAfirmada = (patron, esNegada) => {
+    for (const m of norm.matchAll(patron)) {
+      const antes = norm.slice(Math.max(0, m.index - 24), m.index);
+      const despues = norm.slice(m.index + m[0].length, m.index + m[0].length + 8);
+      if (!esNegada(antes, despues, m[0])) return true;
+    }
+    return false;
+  };
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|sin) (?:un |una )?$/.test(antes);
+  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuento)\b/g, negadaSimple)
+    || /\b(?:sin cargos|sin tarjeta)\b/.test(norm)
+    || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
+      || /^\s*que\b/.test(despues) || comparacionInformativa);
+  const negacionCondicion = !condicionComercial
+    && (/\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
+      || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
   const presuponeCondicion = /\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/.test(norm)
     || /\btengo (?:un |una )?(?:descuento|acuerdo)\b/.test(norm)
     || /\b(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
     || /\bprecio que me\b/.test(norm)
     || /\bprecio especial\b/.test(norm)
     || /\b(?:pago|pagaria|pagar) (?:menos|la mitad)\b/.test(norm)
+    || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
+    || /\b(?:abono|abonar) (?:el )?\d/.test(norm)
     || condicionComercial;
   if ((mencionaCondicion && campos.includes('precio') && !negacionCondicion) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };

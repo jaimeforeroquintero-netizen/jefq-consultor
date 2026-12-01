@@ -263,10 +263,6 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   if (ruta !== 'fija-condicion' && ruta !== 'mixta' && LEXICO_CONDICION.test(mensajeActual) && !POLARIDAD_SEGURA_TEXTO.test(mensajeActual)) {
     return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
   }
-  if (POLARIDAD_SEGURA_TEXTO.test(mensajeActual)) {
-    const precioSeguro = await rutaPrecioServicio(snapshot, mensajeActual);
-    if (precioSeguro) return { ...precioSeguro, ...base };
-  }
   if (ruta === 'cerrada') return { reply: RESPUESTA_CERRADA, ruta: 'cerrada', ...base, puerta_ok: true, juez_ok: false, motivo: 'incertidumbre' };
   if (ruta === 'fija-condicion') return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'condicion-no-verificada' };
   if (ruta === 'mixta') {
