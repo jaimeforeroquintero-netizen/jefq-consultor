@@ -250,7 +250,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
     || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
-    || condicionAfirmada(/\b((?:pago|pagar|pagaria|abono|abonar|anticipo|cobran|cobra|cobrar)(?: [a-z]+){0,4} (?:cuotas?|menos|mitad|\d+|por ciento|porcentaje))\b/g, (antes) => /\bno (?:quiero |me )?$/.test(antes))
+    || condicionAfirmada(/\b((?:pago|pagar|pagaria|abono|abonar|anticipo|cobran|cobra|cobrar)(?: (?!pero\b|pago\b|pagar\b|pagaria\b|abono\b|cobran\b|cobra\b)[a-z]+){0,4} (?:cuotas?|menos|mitad|\d+|por ciento|porcentaje))\b/g, (antes) => /\bno (?:quiero |me )?$/.test(antes))
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
