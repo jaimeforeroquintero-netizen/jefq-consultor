@@ -261,6 +261,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
       const negada = /\bno (?:quiero |necesito |me )?$/.test(antes)
         || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
         || /\bno\b[^]*\bni $/.test(antes)
+        || /\bsin\b[^]*\bni $/.test(antes)
         || /\bsin (?:el |un )?$/.test(antes);
       if (!negada) return true;
     }
