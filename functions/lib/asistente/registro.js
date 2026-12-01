@@ -253,6 +253,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || condicionAfirmada(/\b((?:pago|pagar|pagaria|abono|abonar|anticipo|liquido|liquidar|hago|hacer|cobran|cobra|cobrar)(?: (?!pero\b|y\b|pago\b|pagar\b|pagaria\b|abono\b|abonar\b|anticipo\b|liquido\b|liquidar\b|hago\b|hacer\b|cobran\b|cobra\b|cobrar\b)[a-z]+){0,4} (?:cuotas?|menos|mitad|\d+|por ciento|porcentaje))\b/g, (antes) => /\bno (?:quiero |necesito |me )?$/.test(antes))
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
+    || condicionAfirmada(/\b((?:hacer|realizar) (?:el |un )?pago(?: [a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+))\b/g, (antes) => /\bno (?:quiero |necesito )?$/.test(antes))
+    || condicionAfirmada(/\b(pago parcial)\b/g, (antes) => /\bno (?:quiero |necesito )?(?:hacer |realizar )?(?:el |un )?$/.test(antes))
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
