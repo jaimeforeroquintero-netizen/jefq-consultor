@@ -308,7 +308,6 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
-    || /\bsin envio\b(?! gratis)/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
