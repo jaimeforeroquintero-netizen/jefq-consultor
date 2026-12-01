@@ -233,7 +233,7 @@ export function esConsultaMixta(mensaje) {
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
   return clausulas.some((clausula) => {
-    if (esComparacionInformativa(clausula)) return false;
+    if (esComparacionInformativa(clausula) && !/\b(?:acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan|soporte|sla)\b/.test(clausula)) return false;
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula)) return true;
     return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula)
@@ -316,7 +316,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
   const negacionCondicion = !condicionComercial
     && (/\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
-  const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
+  const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes, despues) => /\bno (?:me )?$/.test(antes) || !/\b(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(despues.slice(0, 40)))
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
     || /\b(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)\b/.test(norm)
     || /\b(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
@@ -328,7 +328,6 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   const otraDimension = esConsultaMixta(mensaje);
-  if (comparacionInformativa && otraDimension && /\b(?:acepta|aceptan|permite|permiten|admite|admiten|tarjeta|transferencia|pse|factura|facturacion)\b/.test(norm)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
   if (comparacionInformativa && (!otraDimension || permitirComparacionMixta)) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
