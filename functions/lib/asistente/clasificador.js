@@ -115,7 +115,10 @@ export function clasificadorSinModelo(mensaje, registro) {
   if (palabras.length === 0 || palabras.length > 14) return { ok: false, motivo: 'fuera-de-lista-blanca' };
   if (/[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
   if (!PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
-  if (MARCADORES_FUERA_DE_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
+  const polaridadSegura = /\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
+    || /\bmas (?:barato|economico) que\b/.test(norm)
+    || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm);
+  if (!polaridadSegura && MARCADORES_FUERA_DE_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
   const seleccion = seleccionarAfirmacion(original, registro);
   if (!seleccion.ok || seleccion.afirmacion?.campo !== 'precio') return { ok: false, motivo: 'sin-precio-resuelto', seleccion };
   return { ok: true, afirmacion: seleccion.afirmacion, motivo: 'lista-blanca' };

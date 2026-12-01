@@ -111,6 +111,9 @@ prueba('sin modelo rechaza oferta sin entidad', clasificadorSinModelo('¿cuál e
 prueba('sin modelo rechaza descuento para pyme', clasificadorSinModelo('¿hay descuento para pyme?', registro).ok === false);
 prueba('sin modelo rechaza dígitos', clasificadorSinModelo('¿Cuánto cuesta el Hardening 297825?', registro).ok === false);
 prueba('sin modelo rechaza comparación', clasificadorSinModelo('El Hardening cuesta lo mismo', registro).ok === false);
+prueba('sin modelo acepta negación de descuento', clasificadorSinModelo('¿Cuánto cuesta el Hardening? No quiero descuento', registro).ok === true);
+prueba('sin modelo acepta sin envío gratis', clasificadorSinModelo('¿Cuánto cuesta el Hardening sin envío gratis?', registro).ok === true);
+prueba('sin modelo acepta comparación acotada', clasificadorSinModelo('¿Cuánto cuesta el Hardening más barato que ayer?', registro).ok === true);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });
 prueba('inventario ignora texto_final', inventario.ok === true);
