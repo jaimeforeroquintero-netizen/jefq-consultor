@@ -234,7 +234,7 @@ export function esConsultaMixta(mensaje) {
   if (!hayPrecio) return false;
   return clausulas.some((clausula) => {
     if (esComparacionInformativa(clausula)) return false;
-    if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion)\b/.test(clausula)) return true;
+    if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula)) return true;
     return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula)
       && !/\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|barato|barata|economico|economica|menos|menor|sale|resulta)\b/.test(clausula);
@@ -251,7 +251,10 @@ export function esComparacionInformativa(norm) {
       const interrogativa = i > 0 || /\bentre\b[^]*\bmas\b/.test(sub);
       return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
         || (contextoPrecio && /\b(?:menos|menor|menores|\d+ menos)\b/.test(sub))
-        || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub);
+        || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub)
+        || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b/.test(sub)
+        || /\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b/.test(sub)
+        || /\bmayor (?:precio|costo)\b/.test(sub);
     });
   }) || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm);
 }
@@ -334,8 +337,9 @@ export function seleccionarAfirmacion(mensaje, registro) {
     const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
     const solicitaAlternativas = /\bentre\b/.test(norm) || /\bo\b/.test(norm);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
-    const minimo = Math.min(...candidatas.map((e) => e.precio));
-    const entrada = candidatas.find((e) => e.precio === minimo);
+    const maxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/.test(norm);
+    const extremo = maxima ? Math.max(...candidatas.map((e) => e.precio)) : Math.min(...candidatas.map((e) => e.precio));
+    const entrada = candidatas.find((e) => e.precio === extremo);
     const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
     if (!validarAfirmacion(afirmacion, registro)) return { ok: false, motivo: 'afirmacion-invalida', campo: 'precio' };
     return { ok: true, afirmacion, entrada, motivo: 'comparacion-informativa' };
