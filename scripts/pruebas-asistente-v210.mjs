@@ -63,6 +63,14 @@ prueba('singular reservó con precio presupone condición', seleccionarAfirmacio
 prueba('comparativa pago la mitad presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago la mitad?', registro).motivo === 'condicion-no-verificada');
 prueba('comparativa pago menos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago menos que el precio publicado?', registro).motivo === 'condicion-no-verificada');
 prueba('condicional legítimo no se bloquea', seleccionarAfirmacion('¿Cuánto me costaría el Hardening?', registro).ok === true);
+prueba('envío gratis presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con envío gratis?', registro).motivo === 'condicion-no-verificada');
+prueba('descuento sin tarjeta presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con descuento sin tarjeta?', registro).motivo === 'condicion-no-verificada');
+prueba('precio sin cargos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening, precio sin cargos?', registro).motivo === 'condicion-no-verificada');
+prueba('más económico presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening más económico?', registro).motivo === 'condicion-no-verificada');
+prueba('más barato que con referencia no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening más barato que ayer?', registro).ok === true);
+prueba('sin envío gratis no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin envío gratis?', registro).ok === true);
+prueba('no quiero descuento no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No quiero descuento', registro).ok === true);
+prueba('no es barato no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No es barato', registro).ok === true);
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 
