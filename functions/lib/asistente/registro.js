@@ -247,7 +247,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
     return false;
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin) (?:un |una |el |la |los |las )?$/.test(antes);
-  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|ofertas?|rebajas?|paquetes?|bonificacion(?:es)?|cupon(?:es)?|gratis|2x1)\b/g, negadaSimple)
+  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condiciones especiales?|gratis|2x1)\b/g, negadaSimple)
+    || /\bmitad de precio\b/.test(norm)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
     || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
