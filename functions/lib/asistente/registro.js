@@ -232,6 +232,8 @@ export function esConsultaMixta(mensaje) {
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
+  const dimensionInstalacion = (c) => /\b(?:instalaciones?|instalar(?:lo|la|los|las|se)?)\b/.test(c) && /\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|cuesta|cuestan|cobra|cobran|menos|menor|mas|barato|barata|caro|cara|costoso|costosa|economico|economica)\b/.test(c);
+  if (clausulas.some((c, i) => dimensionInstalacion(c) && clausulas.some((otra, j) => j !== i && esComparacionInformativa(otra)))) return true;
   const indiceComparacionPrincipal = clausulas.findIndex(esComparacionInformativa);
   return clausulas.some((clausula, indice) => {
     if (indice !== indiceComparacionPrincipal && /\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|valores|cotizacion|cotizaciones)\b(?:\s+(?:de|del|por|para)\s+[a-z]+(?:\s+[a-z]+){0,2}|\s+(?:total|mensual|anual|inicial|final|unitario|unitaria))\b/.test(clausula)) return true;
