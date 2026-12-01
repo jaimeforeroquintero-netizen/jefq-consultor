@@ -234,6 +234,7 @@ export function esConsultaMixta(mensaje) {
   if (!hayPrecio) return false;
   return clausulas.some((clausula) => {
     if (esComparacionInformativa(clausula) && !/\b(?:acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan|soporte|sla)\b/.test(clausula)) return false;
+    if (/\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|valores|cotizacion|cotizaciones)\b/.test(clausula)) return true;
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula)) return true;
     return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula);
