@@ -337,7 +337,6 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   const otraDimension = esConsultaMixta(mensaje);
-  if (comparacionInformativa && /\b(?:de instalar|instalacion incluida|costo de instalacion|precio de instalacion|cuesta menos instalar|cobra menos por instalar|menor costo de instalacion|mayor coste de instalacion|menor coste de instalacion)\b/.test(norm)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
   if (comparacionInformativa && (!otraDimension || permitirComparacionMixta)) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
@@ -349,7 +348,8 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     const solicitaAlternativas = /\bentre\b/.test(norm) || (/\bo\b/.test(norm) && !otraDimension);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|precios|costo|costos|coste|costes)\b/;
-    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean);
+    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => !/\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable)\b/.test(c));
+    if (!clausulasPrecio.some((c) => esComparacionInformativa(c))) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
     const hacerAfirmacion = (extremo) => {
