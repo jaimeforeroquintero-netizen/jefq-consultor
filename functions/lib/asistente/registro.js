@@ -235,7 +235,9 @@ export function seleccionarAfirmacion(mensaje, registro) {
   }
   const { campo, campos } = detectarCampo(norm);
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
-  const comparacionInformativa = /\bque (?:servicio|producto|opcion) es mas (?:barato|economico)\b/.test(norm);
+  const comparacionInformativa = /\bque (?:servicio|producto|opcion) es mas (?:barato|economico)\b/.test(norm)
+    || /\bcual es (?:el |la )?(?:servicio|producto|opcion) mas (?:barato|economico)\b/.test(norm)
+    || /\b(?:servicio|producto|opcion) mas (?:barato|economico)\b/.test(norm);
   const condicionAfirmada = (patron, esNegada) => {
     for (const m of norm.matchAll(patron)) {
       const antes = norm.slice(Math.max(0, m.index - 24), m.index);
@@ -245,7 +247,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     return false;
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|sin) (?:un |una )?$/.test(antes);
-  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuento)\b/g, negadaSimple)
+  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuento|promocion|oferta)\b/g, negadaSimple)
     || /\b(?:sin cargos|sin tarjeta)\b/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
@@ -259,7 +261,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bprecio especial\b/.test(norm)
     || /\b(?:pago|pagaria|pagar) (?:menos|la mitad)\b/.test(norm)
     || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
-    || /\b(?:abono|abonar) (?:el )?\d/.test(norm)
+    || /\b(?:abono|abonar|pago|pagar|pagaria) (?:el )?\d/.test(norm)
     || condicionComercial;
   if ((mencionaCondicion && campos.includes('precio') && !negacionCondicion) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };

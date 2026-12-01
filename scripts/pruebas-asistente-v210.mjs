@@ -74,6 +74,10 @@ prueba('no es barato no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el 
 prueba('negación parcial no neutraliza otra condición afirmada', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con envío gratis?', registro).motivo === 'condicion-no-verificada');
 prueba('abono del 50 por ciento presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si abono el 50 %?', registro).motivo === 'condicion-no-verificada');
 prueba('comparación informativa no se marca presuposición', seleccionarAfirmacion('¿Qué servicio es más barato?', registro).motivo !== 'condicion-no-verificada');
+prueba('promoción afirmada tras negación parcial bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con promoción?', registro).motivo === 'condicion-no-verificada');
+prueba('pago del 50 por ciento presupone condición', seleccionarAfirmacion('¿Cuánto cuesta si pago el 50 %?', registro).motivo === 'condicion-no-verificada');
+prueba('ofrecen descuento es pregunta legítima', seleccionarAfirmacion('¿Ofrecen descuento?', registro).ok === true);
+prueba('superlativo informativo no se marca presuposición', seleccionarAfirmacion('¿Cuál es el servicio más económico?', registro).motivo !== 'condicion-no-verificada');
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 
