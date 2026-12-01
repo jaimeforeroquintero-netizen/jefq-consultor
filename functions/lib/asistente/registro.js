@@ -316,7 +316,12 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
   const negacionCondicion = !condicionComercial
     && (/\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
-  const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes, despues) => /\bno (?:me )?$/.test(antes) || !/\b(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(despues.slice(0, 40)))
+  const presuponeCondicion = String(mensaje || '').split(/[?.\n]/).some((oracion) => {
+    const o = normalizarParaCoincidencia(oracion);
+    return /\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/.test(o)
+      && /\b(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(o)
+      && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
+  })
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
     || /\b(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)\b/.test(norm)
     || /\b(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)

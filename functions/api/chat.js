@@ -134,7 +134,7 @@ async function rutaGeneral(env, modelo, presupuesto, snapshot, consulta, context
 async function rutaPrecioServicio(snapshot, mensaje, opciones = {}) {
   const seleccion = seleccionarAfirmacion(mensaje, snapshot.registro, opciones);
   const campos = seleccion.campos || (seleccion.campo ? [seleccion.campo] : []);
-  const esPrecio = campos.includes('precio') || seleccion.motivo === 'diagnostico-ambiguo';
+  const esPrecio = campos.includes('precio') || seleccion.motivo === 'diagnostico-ambiguo' || seleccion.afirmacion?.campo === 'precio' || seleccion.afirmaciones?.some((a) => a.campo === 'precio');
   const renderizar = () => {
     const lista = seleccion.afirmaciones?.length ? seleccion.afirmaciones : [seleccion.afirmacion];
     const textos = [];
