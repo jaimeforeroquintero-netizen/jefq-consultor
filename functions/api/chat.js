@@ -265,7 +265,7 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   }
   if (ruta === 'cerrada') return { reply: RESPUESTA_CERRADA, ruta: 'cerrada', ...base, puerta_ok: true, juez_ok: false, motivo: 'incertidumbre' };
   if (ruta === 'fija-condicion') {
-    if (seleccionGuarda.motivo === 'condicion-legitima') {
+    if (seleccionGuarda.motivo === 'condicion-legitima' || (seleccionGuarda.ok && seleccionGuarda.afirmacion?.campo === 'precio')) {
       const precioCondicion = await rutaPrecioServicio(snapshot, mensajeActual);
       if (precioCondicion) return { ...precioCondicion, ...base };
     }
