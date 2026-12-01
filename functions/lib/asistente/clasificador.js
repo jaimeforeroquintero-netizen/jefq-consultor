@@ -1,7 +1,7 @@
 // Clasificador V2.10: enruta, no concede ni elige datos comerciales.
 
 import { normalizarParaCoincidencia } from './guardas.js';
-import { esComparacionInformativa, seleccionarAfirmacion } from './registro.js';
+import { esComparacionInformativa, esConsultaMixta, seleccionarAfirmacion } from './registro.js';
 
 export const ESQUEMA_CLASIFICADOR_V210 = {
   type: 'object',
@@ -117,6 +117,7 @@ export function clasificadorSinModelo(mensaje, registro) {
   if (!comparacionInformativa && /[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
   if (!comparacionInformativa && !PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
   const seleccion = seleccionarAfirmacion(original, registro);
+  if (comparacionInformativa && esConsultaMixta(original)) return { ok: false, motivo: 'ruta-mixta', seleccion };
   if (seleccion.motivo === 'condicion-no-verificada') return { ok: false, motivo: 'marcador-fuera-de-blanca', seleccion };
   const marcadores = MARCADORES_FUERA_DE_BLANCA.filter((p) => palabras.includes(p));
   const bloqueantes = marcadores.filter((p) => !['descuento', 'descuentos', 'gratis', 'barato', 'mas'].includes(p)

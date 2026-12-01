@@ -225,6 +225,12 @@ prueba('no pienso financiar no se bloquea', seleccionarAfirmacion('¿Cuánto cue
 prueba('no existe pago en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No existe pago en cuotas.', registro).ok === true);
 prueba('pagará en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagará en tres cuotas.', registro).motivo === 'condicion-no-verificada');
 prueba('financiará en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiará en tres pagos.', registro).motivo === 'condicion-no-verificada');
+prueba('mixta con coma va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato, cuál tiene mejor soporte?', registro).motivo === 'ruta-mixta');
+prueba('mixta con soporte va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato y tiene soporte?', registro).motivo === 'ruta-mixta');
+prueba('mixta con pero va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato, pero ofrece soporte?', registro).motivo === 'ruta-mixta');
+prueba('financiaría en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiaría en tres pagos.', registro).motivo === 'condicion-no-verificada');
+prueba('pagaremos en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagaremos en tres cuotas.', registro).motivo === 'condicion-no-verificada');
+prueba('financiación en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación en tres cuotas?', registro).motivo === 'condicion-no-verificada');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

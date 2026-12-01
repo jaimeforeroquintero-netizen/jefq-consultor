@@ -227,6 +227,16 @@ function esPreguntaDeCondicion(norm) {
   return condicion && existencia;
 }
 
+export function esConsultaMixta(mensaje) {
+  const clausulas = String(mensaje || '').split(/[,;]|\b(?:y|pero|aunque|porque)\b/i);
+  return clausulas.some((cruda) => {
+    const clausula = normalizarParaCoincidencia(cruda);
+    if (!clausula) return false;
+    if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(clausula)) return true;
+    return /\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula) && !esComparacionInformativa(clausula);
+  });
+}
+
 export function esComparacionInformativa(norm) {
   const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
   const clausulas = norm.split(/\b(?:pero|aunque|porque)\b/);
@@ -265,7 +275,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno me interesa (?:un |una |el |la )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaras|pagara|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaras|financiara|financiaran|financiariamos|financiar)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaras|pagara|pagaremos|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaras|financiara|financiaremos|financiaran|financiaria|financiarian|financiariamos|financiar|financiacion|financiamiento)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [
@@ -309,8 +319,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
   if (comparacionInformativa && condicionComercial) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
-  const otraDimension = /\b(?:riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(norm)
-    || norm.split(/\b(?:y|pero|aunque|porque)\b/).some((clausula) => /\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula) && !esComparacionInformativa(clausula));
+  const otraDimension = esConsultaMixta(mensaje);
   if (comparacionInformativa && !otraDimension) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
