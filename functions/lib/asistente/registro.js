@@ -252,6 +252,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
     || /\b(?:cobran|cobra|cobrar) (?:la )?mitad\b/.test(norm)
     || /\b(?:cobran|cobra|cobrar) (?:el )?\d/.test(norm)
+    || condicionAfirmada(/\b((?:pago|pagar|pagaria|cobran|cobra|cobrar)(?: [a-z]+){0,3} (?:cuotas?|menos|mitad|\d+))\b/g, (antes) => /\bno $/.test(antes))
     || /\bmitad de precio\b/.test(norm)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
