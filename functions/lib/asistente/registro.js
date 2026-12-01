@@ -246,8 +246,10 @@ export function seleccionarAfirmacion(mensaje, registro) {
     }
     return false;
   };
-  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin) (?:un |una |el |la |los |las )?$/.test(antes);
-  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condiciones especiales?|gratis|2x1)\b/g, negadaSimple)
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
+    || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
+  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
+    || /\bplan de pagos?\b/.test(norm)
     || /\bmitad de precio\b/.test(norm)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
@@ -258,9 +260,9 @@ export function seleccionarAfirmacion(mensaje, registro) {
   const negacionCondicion = !condicionComercial
     && (/\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
-  const presuponeCondicion = /\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/.test(norm)
+  const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || /\btengo (?:un |una )?(?:descuento|acuerdo)\b/.test(norm)
-    || /\b(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
+    || condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || /\bprecio que me\b/.test(norm)
     || /\bprecio especial\b/.test(norm)
     || /\b(?:pago|pagaria|pagar) (?:menos|la mitad)\b/.test(norm)

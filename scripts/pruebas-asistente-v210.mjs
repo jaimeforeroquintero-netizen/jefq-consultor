@@ -93,6 +93,10 @@ prueba('acuerdo presupone condición', seleccionarAfirmacion('¿Cuánto cuesta e
 prueba('condiciones especiales presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con condiciones especiales?', registro).motivo === 'condicion-no-verificada');
 prueba('paquete como nombre no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el paquete Hardening?', registro).ok === true);
 prueba('sin descuento pero con promo bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con promo?', registro).motivo === 'condicion-no-verificada');
+prueba('condición especial singular presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con una condición especial?', registro).motivo === 'condicion-no-verificada');
+prueba('plan de pagos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con un plan de pagos?', registro).motivo === 'condicion-no-verificada');
+prueba('negación pospuesta no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No me ofrecieron ningún descuento.', registro).ok === true);
+prueba('paquete incluido no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con paquete incluido?', registro).ok === true);
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 
