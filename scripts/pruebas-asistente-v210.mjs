@@ -245,6 +245,9 @@ prueba('financiación por un año bloquea', seleccionarAfirmacion('¿Cuánto cue
 prueba('mixta cuánto tarda va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Cuánto tarda?', registro).motivo === 'ruta-mixta');
 prueba('mixta cómo se implementa va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Cómo se implementa?', registro).motivo === 'ruta-mixta');
 prueba('mixta dónde se presta va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Dónde se presta?', registro).motivo === 'ruta-mixta');
+prueba('mixta orden inverso va a ruta mixta', clasificadorSinModelo('¿Cuánto tarda? ¿Qué servicio es más barato?', registro).motivo === 'ruta-mixta');
+prueba('mixta elíptica va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Cómo?', registro).motivo === 'ruta-mixta');
+prueba('mixta implementación va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Y la implementación?', registro).motivo === 'ruta-mixta');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

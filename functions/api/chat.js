@@ -285,7 +285,7 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
       return { reply: `${precioMixto.reply} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-ambas-dimensiones' };
     }
     if (precioMixto && precioMixto.ruta === 'precio-servicio') {
-      return { reply: precioMixto.reply, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-precio-conservado' };
+      return { reply: `${precioMixto.reply} ${RESPUESTA_SIN_VERIFICAR}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-segunda-dimension-sin-verificar' };
     }
     return { ...generalMixta, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
   }
