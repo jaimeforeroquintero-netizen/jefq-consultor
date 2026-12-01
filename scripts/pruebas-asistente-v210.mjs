@@ -131,6 +131,8 @@ prueba('sin con ni no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Ha
 prueba('sin con o afirmada bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin pagar en cuotas o abonar el 50 %?', registro).motivo === 'condicion-no-verificada');
 prueba('no pago con ni no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no pago en cuotas ni abono el 50 %?', registro).ok === true);
 prueba('no pago con o afirmada bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no pago en cuotas o abono el 50 %?', registro).motivo === 'condicion-no-verificada');
+prueba('aunque delimita y bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no pago en cuotas aunque pago menos?', registro).motivo === 'condicion-no-verificada');
+prueba('porque delimita y bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no pago en cuotas porque abono el 50 %?', registro).motivo === 'condicion-no-verificada');
 for (const frase of ['¿Cuánto cuesta el Hardening si no pago la mitad?','¿Cuánto cuesta el Hardening si no pago el 50 %?','¿Cuánto cuesta el Hardening? No quiero pagar la mitad.','¿Cuánto cuesta el Hardening? No quiero pagar el 50 %.','¿Cuánto cuesta el Hardening si no me cobran menos?','¿Cuánto cuesta el Hardening? No quiero pagar en cuotas.']) {
   prueba(`negación de pago no se bloquea: ${frase.slice(0, 40)}`, seleccionarAfirmacion(frase, registro).ok === true);
 }
