@@ -120,6 +120,11 @@ prueba('no necesito abonar el 50 no se bloquea', seleccionarAfirmacion('¿Cuánt
 prueba('no quiero hacer el pago en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no quiero hacer el pago en cuotas?', registro).ok === true);
 prueba('no necesito realizar un pago parcial no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no necesito realizar un pago parcial?', registro).ok === true);
 prueba('hacer el pago en cuotas presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si hago el pago en cuotas?', registro).motivo === 'condicion-no-verificada');
+for (const frase of ['¿Cuánto cuesta el Hardening si no hago el pago en cuotas?','¿Cuánto cuesta el Hardening si no realizo un pago parcial?','¿Cuánto cuesta el Hardening si no efectúo el pago en cuotas?','¿Cuánto cuesta el Hardening si no hago un pago parcial?','¿Cuánto cuesta el Hardening si no realizo el pago en cuotas?','¿Cuánto cuesta el Hardening si no efectúo un pago parcial?']) {
+  prueba(`verbo conjugado negado no se bloquea: ${frase.slice(0, 44)}`, seleccionarAfirmacion(frase, registro).ok === true);
+}
+prueba('realizo un pago parcial presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si realizo un pago parcial?', registro).motivo === 'condicion-no-verificada');
+prueba('efectúo el pago en cuotas presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si efectúo el pago en cuotas?', registro).motivo === 'condicion-no-verificada');
 for (const frase of ['¿Cuánto cuesta el Hardening si no pago la mitad?','¿Cuánto cuesta el Hardening si no pago el 50 %?','¿Cuánto cuesta el Hardening? No quiero pagar la mitad.','¿Cuánto cuesta el Hardening? No quiero pagar el 50 %.','¿Cuánto cuesta el Hardening si no me cobran menos?','¿Cuánto cuesta el Hardening? No quiero pagar en cuotas.']) {
   prueba(`negación de pago no se bloquea: ${frase.slice(0, 40)}`, seleccionarAfirmacion(frase, registro).ok === true);
 }

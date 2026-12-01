@@ -248,13 +248,27 @@ export function seleccionarAfirmacion(mensaje, registro) {
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
+  const pagoParcialAfirmado = () => {
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|pago parcial)\b/g;
+    for (const m of norm.matchAll(patron)) {
+      const antesCompleto = norm.slice(0, m.index);
+      const cortePero = antesCompleto.lastIndexOf(' pero ');
+      const corteY = antesCompleto.lastIndexOf(' y ');
+      let antes = antesCompleto;
+      if (cortePero > corteY) antes = antesCompleto.slice(cortePero + 6);
+      else if (corteY >= 0) antes = antesCompleto.slice(corteY + 3);
+      const negada = /\bno (?:quiero |necesito |me )?$/.test(antes)
+        || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
+        || /\bsin (?:el |un )?$/.test(antes);
+      if (!negada) return true;
+    }
+    return false;
+  };
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
     || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
-    || condicionAfirmada(/\b((?:pago|pagar|pagaria|abono|abonar|anticipo|liquido|liquidar|hago|hacer|cobran|cobra|cobrar)(?: (?!pero\b|y\b|pago\b|pagar\b|pagaria\b|abono\b|abonar\b|anticipo\b|liquido\b|liquidar\b|hago\b|hacer\b|cobran\b|cobra\b|cobrar\b)[a-z]+){0,4} (?:cuotas?|menos|mitad|\d+|por ciento|porcentaje))\b/g, (antes) => /\bno (?:quiero |necesito |me )?$/.test(antes) || /\bno (?:quiero |necesito )(?:hacer |realizar )(?:el |un )?$/.test(antes))
+    || pagoParcialAfirmado()
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
-    || condicionAfirmada(/\b((?:hacer|realizar) (?:el |un )?pago(?: [a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+))\b/g, (antes) => /\bno (?:quiero |necesito )?$/.test(antes))
-    || condicionAfirmada(/\b(pago parcial)\b/g, (antes) => /\bno (?:quiero |necesito )?(?:hacer |realizar )?(?:el |un )?$/.test(antes))
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
