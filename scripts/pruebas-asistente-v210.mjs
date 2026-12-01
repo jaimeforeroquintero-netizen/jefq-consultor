@@ -238,6 +238,10 @@ prueba('financiación a plazos bloquea', seleccionarAfirmacion('¿Cuánto cuesta
 prueba('financiamiento a 12 meses bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiamiento a 12 meses?', registro).motivo === 'condicion-no-verificada');
 prueba('plan de cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con plan de cuotas?', registro).motivo === 'condicion-no-verificada');
 prueba('financiación sin intereses bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación sin intereses?', registro).motivo === 'condicion-no-verificada');
+prueba('mixta preguntas consecutivas va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Cuál tiene SLA?', registro).motivo === 'ruta-mixta');
+prueba('mixta interrogativa independiente va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Está certificado?', registro).motivo === 'ruta-mixta');
+prueba('financiación a 12 mensualidades bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación a 12 mensualidades?', registro).motivo === 'condicion-no-verificada');
+prueba('financiación por un año bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación por un año?', registro).motivo === 'condicion-no-verificada');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

@@ -228,13 +228,14 @@ function esPreguntaDeCondicion(norm) {
 }
 
 export function esConsultaMixta(mensaje) {
-  const clausulas = String(mensaje || '').split(/[,;]|\b(?:y|pero|aunque|porque)\b/i);
+  const clausulas = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i);
   return clausulas.some((cruda, indice) => {
     const clausula = normalizarParaCoincidencia(cruda);
     if (!clausula) return false;
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula) && !esComparacionInformativa(clausula)) return true;
-    const segundaConsulta = indice > 0 && /\b(?:cual|que)\b/.test(clausula) && clausula.split(' ').length >= 3
+    const segundaConsulta = indice > 0 && clausula.split(' ').length >= 2
+      && /\b(?:cual|que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|incluye|incluyen|es|son|hay|cuenta|cuentan)\b/.test(clausula)
       && !/\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|barato|barata|economico|economica|menos|menor|sale|resulta)\b/.test(clausula);
     return segundaConsulta;
   });
@@ -278,7 +279,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno me interesa (?:un |una |el |la )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaras|pagara|pagaremos|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaras|financiara|financiaremos|financiaran|financiaria|financiarian|financiariamos|financiar|financiacion|financiamiento)(?: [a-z0-9]+){0,3} (?:pagos|cuotas|plazos|meses|intereses)|plan de cuotas|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaras|pagara|pagaremos|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaras|financiara|financiaremos|financiaran|financiaria|financiarian|financiariamos|financiar|financiacion|financiamiento)(?: [a-z0-9]+){0,3} (?:pagos|cuotas|plazos|meses|mensualidad|mensualidades|ano|anos|intereses)|plan de cuotas|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [

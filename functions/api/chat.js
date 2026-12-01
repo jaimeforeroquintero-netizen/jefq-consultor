@@ -12,7 +12,7 @@
 import { withSentry } from '../_sentry.js';
 import { contar, ipCliente } from '../lib/redis.js';
 import { ESQUEMA_CLASIFICADOR_V210, PROMPT_CLASIFICADOR, clasificadorSinModelo, normalizarClasificacion, rutaDesdeClasificacion, validarClasificacion } from '../lib/asistente/clasificador.js';
-import { extraerMontos, validarTextoComercial } from '../lib/asistente/guardas.js';
+import { extraerMontos, normalizarParaCoincidencia, validarTextoComercial } from '../lib/asistente/guardas.js';
 import { ESQUEMA_GENERADOR_V210, ESQUEMA_JUEZ_V210, PROMPT_GENERADOR, PROMPT_JUEZ, ensamblarRespuesta, validarInventario, validarVeredictoJuez } from '../lib/asistente/juez.js';
 import { crearPresupuestoLlamadas, llamarModeloJSON } from '../lib/asistente/modelo.js';
 import { buscarCorpusLocal, buscarEvidencia } from '../lib/asistente/rag.js';
@@ -23,6 +23,7 @@ import {
   RESPUESTA_SIN_VERIFICAR,
   aclaracionDiagnostico,
   aliasDelRegistro,
+  esComparacionInformativa,
   respuestaDesdeAfirmacion,
   seleccionarAfirmacion,
 } from '../lib/asistente/registro.js';
@@ -275,12 +276,19 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     const mixta = await rutaMixta(env, modelo, presupuesto, snapshot, clasificacion, mensajeActual);
     return { ...mixta, ...base };
   }
+  if (clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta') {
+    const clausulaPrecio = String(mensajeActual).split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i)
+      .find((c) => esComparacionInformativa(normalizarParaCoincidencia(c))) || mensajeActual;
+    const precioMixto = await rutaPrecioServicio(snapshot, clausulaPrecio);
+    const generalMixta = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
+    if (precioMixto && precioMixto.ruta === 'precio-servicio' && generalMixta.ruta === 'general') {
+      return { reply: `${precioMixto.reply} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-ambas-dimensiones' };
+    }
+    return { ...generalMixta, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
+  }
   const precio = await rutaPrecioServicio(snapshot, mensajeActual);
   if (precio) return { ...precio, ...base };
   const general = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
-  if (clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta') {
-    return { ...general, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
-  }
   return { ...general, ...base };
 }
 
