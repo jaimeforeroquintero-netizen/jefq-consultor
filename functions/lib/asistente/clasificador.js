@@ -117,7 +117,10 @@ export function clasificadorSinModelo(mensaje, registro) {
   if (!PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
   const seleccion = seleccionarAfirmacion(original, registro);
   if (seleccion.motivo === 'condicion-no-verificada') return { ok: false, motivo: 'marcador-fuera-de-blanca', seleccion };
-  if (MARCADORES_FUERA_DE_BLANCA.some((p) => palabras.includes(p)) && !seleccion.ok) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
+  const marcadores = MARCADORES_FUERA_DE_BLANCA.filter((p) => palabras.includes(p));
+  const bloqueantes = marcadores.filter((p) => !['descuento', 'descuentos', 'gratis', 'barato', 'mas'].includes(p));
+  if (bloqueantes.length > 0) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
+  if (marcadores.length > 0 && !seleccion.ok) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
   if (!seleccion.ok || seleccion.afirmacion?.campo !== 'precio') return { ok: false, motivo: 'sin-precio-resuelto', seleccion };
   return { ok: true, afirmacion: seleccion.afirmacion, motivo: 'lista-blanca' };
 }
