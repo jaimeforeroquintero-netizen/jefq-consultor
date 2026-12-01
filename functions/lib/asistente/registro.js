@@ -237,7 +237,10 @@ export function seleccionarAfirmacion(mensaje, registro) {
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
   const comparacionInformativa = /\bque (?:servicio|producto|opcion) es mas (?:barato|economico)\b/.test(norm)
     || /\bcual es (?:el |la )?(?:servicio|producto|opcion) mas (?:barato|economico)\b/.test(norm)
-    || /\b(?:servicio|producto|opcion) mas (?:barato|economico)\b/.test(norm);
+    || /\b(?:servicio|producto|opcion) mas (?:barato|economico)\b/.test(norm)
+    || /\bque (?:servicio|producto|opcion) sale mas (?:barato|economico)\b/.test(norm)
+    || /\bcual (?:servicio|producto|opcion) es mas (?:barato|economico)\b/.test(norm)
+    || /\b(?:servicio|producto|opcion) (?:es|sale) mas (?:barato|economico)\b/.test(norm);
   const condicionAfirmada = (patron, esNegada) => {
     for (const m of norm.matchAll(patron)) {
       const antes = norm.slice(Math.max(0, m.index - 24), m.index);
@@ -248,7 +251,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
-    || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no)\b/.test(antes));
+    || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
     const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
