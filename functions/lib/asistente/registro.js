@@ -325,7 +325,8 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     const o = normalizarParaCoincidencia(oracion);
     return (/\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo) (?:un |una |el |la )?(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(o)
       || /\b(?:precio|tarifa|descuento|promocion|oferta|rebaja) que me (?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o))
-      && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
+      && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o)
+      && !/\bno (?:se|recuerdo) si (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
   })
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
     || condicionAfirmada(/\b(?:(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)|(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo))\b/g, (antes) => /\b(?:no|nunca|jamas) (?:me )?$/.test(antes) || /\bno (?:se|recuerdo) si (?:me )?$/.test(antes))
@@ -349,7 +350,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|precios|costo|costos|coste|costes)\b/;
     const esComparacionDeCosteDeInstalacion = (c) => /\b(?:cuesta|cuestan|cobra|cobran) (?:mas|menos) (?:por )?(?:instalar|la instalacion)\b/.test(c) || /\b(?:mayor|menor|mas|menos) (?:precio|precios|costo|costos|coste|costes) de instalacion\b/.test(c);
-    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => !esComparacionDeCosteDeInstalacion(c) && !/\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable|instalada|instalado)\b/.test(c));
+    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => { const mencionaInstalacion = /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable|instalada|instalado)\b/.test(c); const excluyeInstalacion = /\b(?:sin|no incluye|no incluir|excluye|excluir|fuera de) (?:la )?instalacion\b/.test(c) || /\bsin incluir la instalacion\b/.test(c); return !esComparacionDeCosteDeInstalacion(c) && (!mencionaInstalacion || excluyeInstalacion); });
     if (!clausulasPrecio.some((c) => esComparacionInformativa(c))) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
