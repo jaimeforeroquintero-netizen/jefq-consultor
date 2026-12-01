@@ -200,6 +200,15 @@ prueba('pago a plazos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Harde
 prueba('pago en mensualidades bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con pago en mensualidades?', registro).motivo === 'condicion-no-verificada');
 prueba('sin pago a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin pago a plazos?', registro).ok === true);
 prueba('comparación solo entre mencionadas', seleccionarAfirmacion('¿Entre el Diagnóstico y el Hardening, cuál sale menos?', registro).afirmacion?.valor === 297825);
+prueba('no puedo pagar a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No puedo pagar a plazos.', registro).ok === true);
+prueba('no hay pago a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No hay pago a plazos.', registro).ok === true);
+prueba('no ofrecen pago a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No ofrecen pago a plazos.', registro).ok === true);
+prueba('pago mensual bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con pago mensual?', registro).motivo === 'condicion-no-verificada');
+prueba('pagos mensuales bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con pagos mensuales?', registro).motivo === 'condicion-no-verificada');
+prueba('financiado en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening financiado en tres pagos?', registro).motivo === 'condicion-no-verificada');
+prueba('menos riesgo en otra cláusula no es precio', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? ¿Qué servicio tiene menos riesgo?', registro).motivo !== 'comparacion-informativa');
+prueba('menos costoso es comparación de precio', seleccionarAfirmacion('¿Qué servicio es menos costoso?', registro).ok === true);
+prueba('menor costo es comparación de precio', seleccionarAfirmacion('¿Qué servicio tiene menor costo?', registro).ok === true);
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

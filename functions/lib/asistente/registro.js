@@ -229,12 +229,17 @@ function esPreguntaDeCondicion(norm) {
 
 export function esComparacionInformativa(norm) {
   const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
-  const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan)\b/.test(norm);
-  return new RegExp(`\\b(?:que|cual)\\b[^]*\\bmas ${adjetivo}\\b`).test(norm)
-    || new RegExp(`\\bentre\\b[^]*\\bmas ${adjetivo}\\b`).test(norm)
-    || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm)
-    || (contextoPrecio && /\b(?:que|cual|entre)\b[^]*\b(?:menos|menor|menores|\d+ menos)\b/.test(norm))
-    || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(norm);
+  const clausulas = norm.split(/\b(?:pero|aunque|porque)\b/);
+  return clausulas.some((clausula) => {
+    const subclausulas = clausula.split(/\b(?:que|cual)\b/);
+    return subclausulas.some((sub, i) => {
+      const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan|costo|costos|costoso|costosa|costosos|costosas)\b/.test(sub);
+      const interrogativa = i > 0 || /\bentre\b[^]*\bmas\b/.test(sub);
+      return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
+        || (contextoPrecio && /\b(?:menos|menor|menores|\d+ menos)\b/.test(sub))
+        || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub);
+    });
+  }) || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm);
 }
 
 export function seleccionarAfirmacion(mensaje, registro) {
@@ -258,7 +263,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|\d+|por ciento|porcentaje)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [
@@ -269,7 +274,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
         { indice: antesCompleto.lastIndexOf(' porque '), largo: 8 },
       ].filter((c) => c.indice >= 0).sort((a, b) => b.indice - a.indice);
       const antes = cortes.length ? antesCompleto.slice(cortes[0].indice + cortes[0].largo) : antesCompleto;
-      const negada = /\bno (?:quiero |necesito |me )?$/.test(antes)
+      const negada = /\bno (?:quiero |necesito |me |puedo |hay |ofrecen |ofrece )?$/.test(antes)
         || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
         || /\bno\b[^]*\bni $/.test(antes)
         || /\bsin\b[^]*\bni $/.test(antes)
@@ -309,6 +314,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
       && (mencionadas.some((m) => m.id === e.id) || (e.servicios || []).some((s) => mencionadas.some((m) => m.id === s))));
     if (mencionadas.length > 0 && candidatas.length === 0) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     if (candidatas.length === 0) candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio));
+    const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
+    if (!todasResueltas || candidatas.length < 2) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const minimo = Math.min(...candidatas.map((e) => e.precio));
     const entrada = candidatas.find((e) => e.precio === minimo);
     const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
