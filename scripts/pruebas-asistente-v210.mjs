@@ -66,7 +66,7 @@ prueba('condicional legítimo no se bloquea', seleccionarAfirmacion('¿Cuánto m
 prueba('envío gratis presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con envío gratis?', registro).motivo === 'condicion-no-verificada');
 prueba('descuento sin tarjeta presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con descuento sin tarjeta?', registro).motivo === 'condicion-no-verificada');
 prueba('precio sin cargos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening, precio sin cargos?', registro).motivo === 'condicion-no-verificada');
-prueba('más económico presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening más económico?', registro).motivo === 'condicion-no-verificada');
+prueba('más económico con contexto de precio resuelve', seleccionarAfirmacion('¿Cuánto cuesta el Hardening más económico?', registro).ok === true);
 prueba('más barato que con referencia no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening más barato que ayer?', registro).ok === true);
 prueba('sin envío gratis no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin envío gratis?', registro).ok === true);
 prueba('no quiero descuento no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No quiero descuento', registro).ok === true);

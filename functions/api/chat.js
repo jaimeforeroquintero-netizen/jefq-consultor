@@ -336,7 +336,7 @@ async function handler(context) {
   if (resultado.reply === RESPUESTA_CERRADA && seleccionarAfirmacion(mensajeActual, snapshot.registro).motivo === 'condicion-no-verificada' && !['mixta', 'frescura'].includes(resultado.ruta)) {
     resultado = { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', etiqueta: resultado.etiqueta ?? null, confianza: resultado.confianza ?? null, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
   }
-  if (resultado.reply === RESPUESTA_CERRADA && !['fija-condicion', 'mixta', 'frescura', 'precio-servicio', 'aclaracion'].includes(resultado.ruta) && !LEXICO_CONDICION_FINAL.test(mensajeActual)) {
+  if (resultado.reply === RESPUESTA_CERRADA && !['fija-condicion', 'mixta', 'frescura', 'precio-servicio', 'aclaracion'].includes(resultado.ruta) && seleccionarAfirmacion(mensajeActual, snapshot.registro).motivo !== 'condicion-no-verificada') {
     let evidencia = await buscarEvidencia(env, mensajeActual, 4);
     // Sin IA disponible (cuota o fallo), el corpus local léxico sostiene el
     // respaldo extractivo con las mismas guardas.

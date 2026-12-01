@@ -250,6 +250,7 @@ export function esComparacionInformativa(norm) {
       const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan|costo|costos|costoso|costosa|costosos|costosas)\b/.test(sub);
       const interrogativa = i > 0 || /\bentre\b[^]*\bmas\b/.test(sub);
       return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
+        || (contextoPrecio && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
         || (contextoPrecio && /\b(?:menos|menor|menores|\d+ menos)\b/.test(sub))
         || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub)
         || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))/.test(sub)
@@ -270,13 +271,14 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
   const comparacionInformativa = esComparacionInformativa(norm);
   const condicionAfirmada = (patron, esNegada) => {
     for (const m of norm.matchAll(patron)) {
-      const antes = norm.slice(Math.max(0, m.index - 24), m.index);
+      const antes = norm.slice(Math.max(0, m.index - 80), m.index);
       const despues = norm.slice(m.index + m[0].length, m.index + m[0].length + 8);
       if (!esNegada(antes, despues, m[0])) return true;
     }
     return false;
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
+    || /\bno necesito que me apliquen (?:un |una |el |la )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
     || /\bno se (?:ofrecen|ofrece|puede|pueden) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno me interesa (?:un |una |el |la )?$/.test(antes)
@@ -307,7 +309,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     || pagoParcialAfirmado()
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
-    || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?)\b)|sin costo(?!\s+(?:adicional(?:es)?|de (?:implementacion|instalacion|configuracion|soporte))\b)|sin tarjeta|precio especial|tarifa preferencial)\b/.test(norm)
+    || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?)\b)|sin costo(?!\s+(?:adicional(?:es)?|de (?:implementacion|instalacion|configuracion|soporte))\b)|precio especial|tarifa preferencial)\b/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
