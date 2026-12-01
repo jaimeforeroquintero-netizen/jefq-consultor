@@ -259,7 +259,7 @@ export function esComparacionInformativa(norm) {
   }) || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm);
 }
 
-export function seleccionarAfirmacion(mensaje, registro) {
+export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMixta = false } = {}) {
   const norm = normalizarParaCoincidencia(mensaje);
   if (esPreguntaDeCondicion(norm)) {
     const afirmacion = { id_registro: 'registro', tipo_hecho: 'condicion', campo: 'condiciones', valor: 'ninguno' };
@@ -327,7 +327,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   const otraDimension = esConsultaMixta(mensaje);
-  if (comparacionInformativa && !otraDimension) {
+  if (comparacionInformativa && (!otraDimension || permitirComparacionMixta)) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
     let candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio)

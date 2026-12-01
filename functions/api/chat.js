@@ -131,8 +131,8 @@ async function rutaGeneral(env, modelo, presupuesto, snapshot, consulta, context
   return { reply: ensamblarRespuesta(afirmacionesResueltas, evidencia), ruta: 'general', puerta_ok: true, juez_ok: true, motivo: 'aprobado' };
 }
 
-async function rutaPrecioServicio(snapshot, mensaje) {
-  const seleccion = seleccionarAfirmacion(mensaje, snapshot.registro);
+async function rutaPrecioServicio(snapshot, mensaje, opciones = {}) {
+  const seleccion = seleccionarAfirmacion(mensaje, snapshot.registro, opciones);
   const campos = seleccion.campos || (seleccion.campo ? [seleccion.campo] : []);
   const esPrecio = campos.includes('precio') || seleccion.motivo === 'diagnostico-ambiguo';
   const renderizar = () => {
@@ -284,9 +284,7 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     return { ...mixta, ...base };
   }
   if (clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta') {
-    const clausulaPrecio = String(mensajeActual).split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i)
-      .find((c) => esComparacionInformativa(normalizarParaCoincidencia(c))) || mensajeActual;
-    const precioMixto = await rutaPrecioServicio(snapshot, clausulaPrecio);
+    const precioMixto = await rutaPrecioServicio(snapshot, mensajeActual, { permitirComparacionMixta: true });
     const generalMixta = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
     if (precioMixto && precioMixto.ruta === 'precio-servicio' && generalMixta.ruta === 'general') {
       return { reply: `${precioMixto.reply} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-ambas-dimensiones' };
