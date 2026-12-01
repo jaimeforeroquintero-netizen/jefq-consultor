@@ -229,9 +229,11 @@ function esPreguntaDeCondicion(norm) {
 
 export function esComparacionInformativa(norm) {
   const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
-  return new RegExp(`\\b(?:que|cual)\\b[^]*\\b(?:mas ${adjetivo}|menos|menor|menores|\\d+ menos)\\b`).test(norm)
-    || new RegExp(`\\bentre\\b[^]*\\b(?:mas ${adjetivo}|menos|menor|menores|\\d+ menos)\\b`).test(norm)
+  const contextoPrecio = /\b(?:cuesta|cuestan|sale|resulta|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|paga|pagan)\b/.test(norm);
+  return new RegExp(`\\b(?:que|cual)\\b[^]*\\bmas ${adjetivo}\\b`).test(norm)
+    || new RegExp(`\\bentre\\b[^]*\\bmas ${adjetivo}\\b`).test(norm)
     || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm)
+    || (contextoPrecio && /\b(?:que|cual|entre)\b[^]*\b(?:menos|menor|menores|\d+ menos)\b/.test(norm))
     || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(norm);
 }
 
@@ -256,7 +258,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|\d+|por ciento|porcentaje)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [
@@ -301,9 +303,14 @@ export function seleccionarAfirmacion(mensaje, registro) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   if (comparacionInformativa) {
-    const conPrecio = registro.entradas.filter((e) => Number.isInteger(e.precio));
-    const minimo = Math.min(...conPrecio.map((e) => e.precio));
-    const entrada = conPrecio.find((e) => e.precio === minimo);
+    const { tramos } = resolverEntidades(mensaje, registro);
+    const mencionadas = tramos.flatMap((t) => t.entradas);
+    let candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio)
+      && (mencionadas.some((m) => m.id === e.id) || (e.servicios || []).some((s) => mencionadas.some((m) => m.id === s))));
+    if (mencionadas.length > 0 && candidatas.length === 0) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
+    if (candidatas.length === 0) candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio));
+    const minimo = Math.min(...candidatas.map((e) => e.precio));
+    const entrada = candidatas.find((e) => e.precio === minimo);
     const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
     if (!validarAfirmacion(afirmacion, registro)) return { ok: false, motivo: 'afirmacion-invalida', campo: 'precio' };
     return { ok: true, afirmacion, entrada, motivo: 'comparacion-informativa' };

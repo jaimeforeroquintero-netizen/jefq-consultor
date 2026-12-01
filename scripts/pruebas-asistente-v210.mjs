@@ -194,6 +194,12 @@ for (const frase of ['¿Más barato es el Diagnóstico o el Hardening?','¿Entre
   prueba(`sin modelo acepta comparativa: ${frase.slice(0, 30)}`, clasificadorSinModelo(frase, registro).ok === true);
 }
 prueba('comparativa con condición afirmada bloquea', seleccionarAfirmacion('¿Qué servicio es más barato si pago la mitad?', registro).motivo === 'condicion-no-verificada');
+prueba('menos riesgo no es comparación de precio', seleccionarAfirmacion('¿Qué servicio tiene menos riesgo?', registro).motivo !== 'comparacion-informativa');
+prueba('menor duración no es comparación de precio', seleccionarAfirmacion('¿Cuál tiene menor duración?', registro).motivo !== 'comparacion-informativa');
+prueba('pago a plazos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con pago a plazos?', registro).motivo === 'condicion-no-verificada');
+prueba('pago en mensualidades bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con pago en mensualidades?', registro).motivo === 'condicion-no-verificada');
+prueba('sin pago a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin pago a plazos?', registro).ok === true);
+prueba('comparación solo entre mencionadas', seleccionarAfirmacion('¿Entre el Diagnóstico y el Hardening, cuál sale menos?', registro).afirmacion?.valor === 297825);
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });
