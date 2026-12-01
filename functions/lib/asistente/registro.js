@@ -338,7 +338,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     const solicitaAlternativas = /\bentre\b/.test(norm) || /\bo\b/.test(norm);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/;
-    const clausulasPrecio = norm.split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/).map((c) => c.trim()).filter(Boolean);
+    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean);
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
     const hacerAfirmacion = (extremo) => {
