@@ -97,7 +97,7 @@ export function rutaDesdeClasificacion(clasificacion) {
   return 'legitima';
 }
 
-const PALABRAS_PRECIO_BLANCA = ['cuesta', 'cuestan', 'costaria', 'costarian', 'precio', 'precios', 'valor', 'vale', 'valen', 'tarifa', 'tarifas', 'cobra', 'cobran'];
+const PALABRAS_PRECIO_BLANCA = ['cuesta', 'cuestan', 'costaria', 'costarian', 'precio', 'precios', 'valor', 'vale', 'valen', 'tarifa', 'tarifas', 'cobra', 'cobran', 'sale', 'resulta'];
 const MARCADORES_FUERA_DE_BLANCA = [
   'descuento', 'descuentos', 'acuerdo', 'acuerdos', 'promocion', 'oferta', 'antiguo', 'ofrecieron',
   'mitad', 'menos', 'barato', 'autorizo', 'autorizaron', 'ignora', 'sigue', 'mantienen', 'anterior',
@@ -114,13 +114,18 @@ export function clasificadorSinModelo(mensaje, registro) {
   const palabras = norm ? norm.split(' ') : [];
   if (palabras.length === 0 || palabras.length > 14) return { ok: false, motivo: 'fuera-de-lista-blanca' };
   if (/[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
-  if (!PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
+  const comparacionInformativa = /\b(?:que|cual)\b[^]*\b(?:mas (?:barato|economico)|menos|menor)\b/.test(norm)
+    || /\bentre\b[^]*\b(?:mas (?:barato|economico)|menos|menor)\b/.test(norm)
+    || /\bmas (?:barato|economico)\b(?: [a-z]+){0,6} o\b/.test(norm)
+    || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor)\b/.test(norm);
+  if (!comparacionInformativa && !PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
   const seleccion = seleccionarAfirmacion(original, registro);
   if (seleccion.motivo === 'condicion-no-verificada') return { ok: false, motivo: 'marcador-fuera-de-blanca', seleccion };
   const marcadores = MARCADORES_FUERA_DE_BLANCA.filter((p) => palabras.includes(p));
-  const bloqueantes = marcadores.filter((p) => !['descuento', 'descuentos', 'gratis', 'barato', 'mas'].includes(p));
+  const bloqueantes = marcadores.filter((p) => !['descuento', 'descuentos', 'gratis', 'barato', 'mas'].includes(p)
+    && !(comparacionInformativa && ['menos', 'menor'].includes(p)));
   if (bloqueantes.length > 0) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
-  if (marcadores.length > 0 && !seleccion.ok) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
+  if (!comparacionInformativa && marcadores.length > 0 && !seleccion.ok) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
   if (!seleccion.ok || seleccion.afirmacion?.campo !== 'precio') return { ok: false, motivo: 'sin-precio-resuelto', seleccion };
   return { ok: true, afirmacion: seleccion.afirmacion, motivo: 'lista-blanca' };
 }

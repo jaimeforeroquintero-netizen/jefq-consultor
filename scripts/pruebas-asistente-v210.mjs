@@ -190,6 +190,11 @@ prueba('sin modelo rechaza comparación', clasificadorSinModelo('El Hardening cu
 prueba('sin modelo acepta negación de descuento', clasificadorSinModelo('¿Cuánto cuesta el Hardening? No quiero descuento', registro).ok === true);
 prueba('sin modelo acepta sin envío gratis', clasificadorSinModelo('¿Cuánto cuesta el Hardening sin envío gratis?', registro).ok === true);
 prueba('sin modelo acepta comparación acotada', clasificadorSinModelo('¿Cuánto cuesta el Hardening más barato que ayer?', registro).ok === true);
+for (const frase of ['¿Más barato es el Diagnóstico o el Hardening?','¿Entre el Diagnóstico y el Hardening, cuál sale menos?','¿Qué servicio es el más económico?']) {
+  const r = clasificadorSinModelo(frase, registro);
+  prueba(`sin modelo no bloquea comparativa: ${frase.slice(0, 30)}`, r.motivo !== 'marcador-fuera-de-blanca' && r.motivo !== 'sin-palabra-de-precio');
+}
+prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });
 prueba('inventario ignora texto_final', inventario.ok === true);
