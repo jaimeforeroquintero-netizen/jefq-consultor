@@ -289,7 +289,7 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     if (precioMixto && precioMixto.ruta === 'precio-servicio' && precioMixto.puerta_ok === true) {
       return { reply: `${precioMixto.reply} ${RESPUESTA_SIN_VERIFICAR}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-segunda-dimension-sin-verificar' };
     }
-    return { ...generalMixta, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
+    return { reply: RESPUESTA_CERRADA, ruta: 'mixta', ...base, puerta_ok: false, juez_ok: false, motivo: 'ruta-mixta-puerta-precio-no-superada' };
   }
   const precio = await rutaPrecioServicio(snapshot, mensajeActual);
   if (precio) return { ...precio, ...base };

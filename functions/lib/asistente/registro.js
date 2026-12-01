@@ -242,7 +242,7 @@ export function esConsultaMixta(mensaje) {
 }
 
 export function esComparacionInformativa(norm) {
-  const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
+  const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas|bajo|baja|bajos|bajas)';
   const clausulas = norm.split(/\b(?:pero|aunque|porque)\b/);
   return clausulas.some((clausula) => {
     const subclausulas = clausula.split(/\b(?:que|cual)\b/);
@@ -323,8 +323,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
       && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
   })
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
-    || /\b(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)\b/.test(norm)
-    || /\b(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
+    || condicionAfirmada(/\b(?:(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)|(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo))\b/g, (antes) => /\b(?:no|nunca|jamas) (?:me )?$/.test(antes))
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
