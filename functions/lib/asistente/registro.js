@@ -234,7 +234,7 @@ export function esConsultaMixta(mensaje) {
   if (!hayPrecio) return false;
   return clausulas.some((clausula) => {
     if (esComparacionInformativa(clausula)) return false;
-    if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion)\b/.test(clausula)) return true;
+    if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula)) return true;
     return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula)
       && !/\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|barato|barata|economico|economica|menos|menor|sale|resulta)\b/.test(clausula);
@@ -310,7 +310,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?|(?:de|por) (?:implementacion|instalacion|configuracion|soporte))\b)|sin costo(?!\s+(?:adicional(?:es)?|(?:de|por) (?:implementacion|instalacion|configuracion|soporte))\b))\b/.test(norm)
-    || condicionAfirmada(/\b(precio especial|tarifa preferencial)\b/g, negadaSimple)
+    || condicionAfirmada(/\b(precio especial|tarifa preferencial)\b/g, (antes) => negadaSimple(antes) || /\bque (?:significa|es) $/.test(antes))
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
@@ -318,7 +318,8 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
   const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
-    || (/\b(?:precio|tarifa)\b/.test(norm) && condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes)))
+    || /\b(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)\b/.test(norm)
+    || /\b(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
