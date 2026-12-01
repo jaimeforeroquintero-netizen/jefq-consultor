@@ -236,8 +236,13 @@ export function seleccionarAfirmacion(mensaje, registro) {
   const { campo, campos } = detectarCampo(norm);
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
   const presuponeCondicion = /\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/.test(norm)
-    || /\btengo (?:un |una )?(?:descuento|acuerdo)\b/.test(norm);
-  if (mencionaCondicion && (campos.includes('precio') || presuponeCondicion)) {
+    || /\btengo (?:un |una )?(?:descuento|acuerdo)\b/.test(norm)
+    || /\b(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/.test(norm)
+    || /\bprecio que me\b/.test(norm)
+    || /\bprecio especial\b/.test(norm)
+    || /\b(?:pago|pagaria|pagar) (?:menos|la mitad)\b/.test(norm)
+    || /\bmas barato\b/.test(norm);
+  if ((mencionaCondicion && campos.includes('precio')) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   if (!campo) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };

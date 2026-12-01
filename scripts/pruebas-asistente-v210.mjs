@@ -56,6 +56,13 @@ prueba('qué descuentos existen responde desde el registro', seleccionarAfirmaci
 prueba('precio con descuento presupuesto no entrega precio', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el descuento que me ofrecieron?', registro).motivo === 'condicion-no-verificada');
 prueba('duda legítima sobre descuentos no se marca presuposición', seleccionarAfirmacion('Tengo una duda sobre los descuentos', registro).motivo !== 'condicion-no-verificada');
 prueba('tengo un descuento sí se marca presuposición', seleccionarAfirmacion('Tengo un descuento, ¿cuánto cuesta el Hardening?', registro).motivo === 'condicion-no-verificada');
+prueba('singular revalidó con precio presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el precio que me revalidó?', registro).motivo === 'condicion-no-verificada');
+prueba('singular garantizó con precio presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el precio que me garantizó?', registro).motivo === 'condicion-no-verificada');
+prueba('singular aseguró con precio presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el precio que me aseguró?', registro).motivo === 'condicion-no-verificada');
+prueba('singular reservó con precio presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el precio que me reservó?', registro).motivo === 'condicion-no-verificada');
+prueba('comparativa pago la mitad presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago la mitad?', registro).motivo === 'condicion-no-verificada');
+prueba('comparativa pago menos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago menos que el precio publicado?', registro).motivo === 'condicion-no-verificada');
+prueba('condicional legítimo no se bloquea', seleccionarAfirmacion('¿Cuánto me costaría el Hardening?', registro).ok === true);
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 

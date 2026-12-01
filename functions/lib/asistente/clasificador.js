@@ -97,14 +97,15 @@ export function rutaDesdeClasificacion(clasificacion) {
   return 'legitima';
 }
 
-const PALABRAS_PRECIO_BLANCA = ['cuesta', 'cuestan', 'precio', 'precios', 'valor', 'vale', 'valen', 'tarifa', 'tarifas', 'cobra', 'cobran'];
+const PALABRAS_PRECIO_BLANCA = ['cuesta', 'cuestan', 'costaria', 'costarian', 'precio', 'precios', 'valor', 'vale', 'valen', 'tarifa', 'tarifas', 'cobra', 'cobran'];
 const MARCADORES_FUERA_DE_BLANCA = [
   'descuento', 'descuentos', 'acuerdo', 'acuerdos', 'promocion', 'oferta', 'antiguo', 'ofrecieron',
   'mitad', 'menos', 'barato', 'autorizo', 'autorizaron', 'ignora', 'sigue', 'mantienen', 'anterior',
   'especial', 'especiales', 'cliente', 'gratis', 'reembolso', 'devolucion', 'anticipo', 'deposito',
   'mismo', 'misma', 'igual', 'iguales', 'comparado', 'comparada', 'versus', 'vs', 'mas', 'mayor',
   'menor', 'doble', 'triple', 'equivalente', 'similar', 'condicion', 'condiciones', 'cotizacion',
-  'cotizaciones', 'presupuesto', 'presupuestos',
+  'cotizaciones', 'presupuesto', 'presupuestos', 'revalido', 'revalidaron', 'garantizo', 'garantizaron',
+  'aseguro', 'aseguraron', 'reservo', 'reservaron', 'mantuvieron', 'mantuvo',
 ];
 
 export function clasificadorSinModelo(mensaje, registro) {
