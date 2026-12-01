@@ -216,6 +216,15 @@ prueba('no se puede pagar en cuotas no se bloquea', seleccionarAfirmacion('¿Cu�
 prueba('no me interesa pagar en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No me interesa pagar en cuotas.', registro).ok === true);
 prueba('pagaré en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagaré en tres cuotas.', registro).motivo === 'condicion-no-verificada');
 prueba('financiaré en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiaré en tres cuotas.', registro).motivo === 'condicion-no-verificada');
+prueba('mixta soporte va a ruta completa', seleccionarAfirmacion('¿Qué servicio es más barato y cuál tiene mejor soporte?', registro).motivo === 'sin-campo');
+prueba('mixta seguridad va a ruta completa', seleccionarAfirmacion('¿Qué servicio es más barato y cuál es más seguro?', registro).motivo === 'sin-campo');
+prueba('no se ofrece pago a plazos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No se ofrece pago a plazos.', registro).ok === true);
+prueba('no se ofrecen pagos mensuales no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No se ofrecen pagos mensuales.', registro).ok === true);
+prueba('no voy a pagar en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No voy a pagar en cuotas.', registro).ok === true);
+prueba('no pienso financiar no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No pienso financiar en tres pagos.', registro).ok === true);
+prueba('no existe pago en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No existe pago en cuotas.', registro).ok === true);
+prueba('pagará en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagará en tres cuotas.', registro).motivo === 'condicion-no-verificada');
+prueba('financiará en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiará en tres pagos.', registro).motivo === 'condicion-no-verificada');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

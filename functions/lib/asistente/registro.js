@@ -265,7 +265,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno me interesa (?:un |una |el |la )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaran|financiar)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaras|pagara|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaras|financiara|financiaran|financiariamos|financiar)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [
@@ -276,7 +276,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
         { indice: antesCompleto.lastIndexOf(' porque '), largo: 8 },
       ].filter((c) => c.indice >= 0).sort((a, b) => b.indice - a.indice);
       const antes = cortes.length ? antesCompleto.slice(cortes[0].indice + cortes[0].largo) : antesCompleto;
-      const negada = /\bno (?:quiero |necesito |me |puedo |hay |ofrecen |ofrece |se puede |se pueden |me interesa )?$/.test(antes)
+      const negada = /\bno (?:quiero |necesito |me |puedo |hay |ofrecen |ofrece |se puede |se pueden |se ofrece |se ofrecen |me interesa |voy a |pienso |existe )?$/.test(antes)
         || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
         || /\bno\b[^]*\bni $/.test(antes)
         || /\bsin\b[^]*\bni $/.test(antes)
@@ -309,7 +309,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
   if (comparacionInformativa && condicionComercial) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
-  const otraDimension = /\b(?:riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(norm);
+  const otraDimension = /\b(?:riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(norm)
+    || norm.split(/\b(?:y|pero|aunque|porque)\b/).some((clausula) => /\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula) && !esComparacionInformativa(clausula));
   if (comparacionInformativa && !otraDimension) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
