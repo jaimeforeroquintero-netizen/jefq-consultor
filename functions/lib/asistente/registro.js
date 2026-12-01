@@ -349,7 +349,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|precios|costo|costos|coste|costes)\b/;
     const esComparacionDeCosteDeInstalacion = (c) => /\b(?:cuesta|cuestan|cobra|cobran) (?:mas|menos) (?:por )?(?:instalar|la instalacion)\b/.test(c) || /\b(?:mayor|menor|mas|menos) (?:precio|precios|costo|costos|coste|costes) de instalacion\b/.test(c);
-    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => !esComparacionDeCosteDeInstalacion(c));
+    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => !esComparacionDeCosteDeInstalacion(c) && !/\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable|instalada|instalado)\b/.test(c));
     if (!clausulasPrecio.some((c) => esComparacionInformativa(c))) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));

@@ -289,7 +289,10 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     if (precioMixto && precioMixto.ruta === 'precio-servicio' && precioMixto.puerta_ok === true) {
       return { reply: `${precioMixto.reply} ${RESPUESTA_SIN_VERIFICAR}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-segunda-dimension-sin-verificar' };
     }
-    return { reply: RESPUESTA_CERRADA, ruta: 'mixta', ...base, puerta_ok: false, juez_ok: false, motivo: 'ruta-mixta-puerta-precio-no-superada' };
+    if (generalMixta.ruta === 'general' && generalMixta.reply && generalMixta.reply !== RESPUESTA_CERRADA) {
+      return { reply: `${RESPUESTA_SIN_VERIFICAR} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: false, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-precio-sin-verificar-general-conservada' };
+    }
+    return { reply: RESPUESTA_SIN_VERIFICAR, ruta: 'mixta', ...base, puerta_ok: false, juez_ok: false, motivo: 'ruta-mixta-puerta-precio-no-superada' };
   }
   const precio = await rutaPrecioServicio(snapshot, mensajeActual);
   if (precio) return { ...precio, ...base };
