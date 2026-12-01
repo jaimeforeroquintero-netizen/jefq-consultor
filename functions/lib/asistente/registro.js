@@ -260,7 +260,7 @@ export function esComparacionInformativa(norm) {
         || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub)
         || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))/.test(sub)
         || /\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b/.test(sub)
-        || /\bmayor (?:precio|costo)\b/.test(sub);
+        || /\bmayor (?:precio|precios|costo|costos|coste|costes)\b/.test(sub);
     });
   }) || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm);
 }
@@ -337,6 +337,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   const otraDimension = esConsultaMixta(mensaje);
+  if (comparacionInformativa && /\b(?:de instalar|instalacion incluida|costo de instalacion|precio de instalacion|cuesta menos instalar|cobra menos por instalar|menor costo de instalacion|mayor coste de instalacion|menor coste de instalacion)\b/.test(norm)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
   if (comparacionInformativa && (!otraDimension || permitirComparacionMixta)) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
@@ -347,7 +348,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
     const solicitaAlternativas = /\bentre\b/.test(norm) || (/\bo\b/.test(norm) && !otraDimension);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
-    const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/;
+    const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|precios|costo|costos|coste|costes)\b/;
     const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean);
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
