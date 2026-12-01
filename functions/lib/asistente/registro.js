@@ -246,9 +246,9 @@ export function seleccionarAfirmacion(mensaje, registro) {
     }
     return false;
   };
-  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|sin) (?:un |una )?$/.test(antes);
-  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuento|promocion|oferta)\b/g, negadaSimple)
-    || /\b(?:sin cargos|sin tarjeta)\b/.test(norm)
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|sin) (?:un |una |el |la |los |las )?$/.test(antes);
+  const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promociones?|ofertas?|rebajas?|paquetes?|bonificaciones?|cupones?|gratis|2x1)\b/g, negadaSimple)
+    || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
