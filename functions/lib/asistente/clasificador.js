@@ -112,8 +112,9 @@ export function clasificadorSinModelo(mensaje, registro) {
   const original = String(mensaje || '');
   const norm = normalizarParaCoincidencia(original);
   const palabras = norm ? norm.split(' ') : [];
-  if (palabras.length === 0 || palabras.length > 14) return { ok: false, motivo: 'fuera-de-lista-blanca' };
   const comparacionInformativa = esComparacionInformativa(norm);
+  if (comparacionInformativa && esConsultaMixta(original)) return { ok: false, motivo: 'ruta-mixta' };
+  if (palabras.length === 0 || palabras.length > 14) return { ok: false, motivo: 'fuera-de-lista-blanca' };
   if (!comparacionInformativa && /[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
   if (!comparacionInformativa && !PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
   const seleccion = seleccionarAfirmacion(original, registro);

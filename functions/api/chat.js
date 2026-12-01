@@ -278,6 +278,9 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   const precio = await rutaPrecioServicio(snapshot, mensajeActual);
   if (precio) return { ...precio, ...base };
   const general = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
+  if (clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta') {
+    return { ...general, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
+  }
   return { ...general, ...base };
 }
 

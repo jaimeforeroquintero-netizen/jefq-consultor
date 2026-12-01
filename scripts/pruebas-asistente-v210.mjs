@@ -231,6 +231,13 @@ prueba('mixta con pero va a ruta mixta', clasificadorSinModelo('¿Qué servicio 
 prueba('financiaría en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiaría en tres pagos.', registro).motivo === 'condicion-no-verificada');
 prueba('pagaremos en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagaremos en tres cuotas.', registro).motivo === 'condicion-no-verificada');
 prueba('financiación en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación en tres cuotas?', registro).motivo === 'condicion-no-verificada');
+prueba('mixta atención técnica va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato y cuál ofrece atención técnica?', registro).motivo === 'ruta-mixta');
+prueba('mixta certificado va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato y cuál está certificado?', registro).motivo === 'ruta-mixta');
+prueba('mixta larga va a ruta mixta antes del límite', clasificadorSinModelo('¿Qué servicio es más barato y cuál cumple SLA para empresas pequeñas en Colombia hoy?', registro).motivo === 'ruta-mixta');
+prueba('financiación a plazos bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación a plazos?', registro).motivo === 'condicion-no-verificada');
+prueba('financiamiento a 12 meses bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiamiento a 12 meses?', registro).motivo === 'condicion-no-verificada');
+prueba('plan de cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con plan de cuotas?', registro).motivo === 'condicion-no-verificada');
+prueba('financiación sin intereses bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con financiación sin intereses?', registro).motivo === 'condicion-no-verificada');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });
