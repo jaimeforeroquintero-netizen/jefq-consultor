@@ -235,7 +235,9 @@ export function seleccionarAfirmacion(mensaje, registro) {
   }
   const { campo, campos } = detectarCampo(norm);
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
-  const comparacionInformativa = /\b(?:que|cual)\b(?: [a-z]+){0,6} (?:servicio|producto|opcion)\b(?: [a-z]+){0,4} mas (?:barato|economico)\b/.test(norm);
+  const comparacionInformativa = /\b(?:que|cual)\b[^]*\bmas (?:barato|economico)\b/.test(norm)
+    || /\bentre\b[^]*\bmas (?:barato|economico)\b/.test(norm)
+    || /\bmas (?:barato|economico)\b(?: [a-z]+){0,6} o\b/.test(norm);
   const condicionAfirmada = (patron, esNegada) => {
     for (const m of norm.matchAll(patron)) {
       const antes = norm.slice(Math.max(0, m.index - 24), m.index);
