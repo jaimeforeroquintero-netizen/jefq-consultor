@@ -252,7 +252,7 @@ export function esComparacionInformativa(norm) {
       return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
         || (contextoPrecio && /\b(?:menos|menor|menores|\d+ menos)\b/.test(sub))
         || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub)
-        || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b/.test(sub)
+        || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))/.test(sub)
         || /\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b/.test(sub)
         || /\bmayor (?:precio|costo)\b/.test(sub);
     });
@@ -337,12 +337,20 @@ export function seleccionarAfirmacion(mensaje, registro) {
     const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
     const solicitaAlternativas = /\bentre\b/.test(norm) || /\bo\b/.test(norm);
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
-    const maxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/.test(norm);
-    const extremo = maxima ? Math.max(...candidatas.map((e) => e.precio)) : Math.min(...candidatas.map((e) => e.precio));
-    const entrada = candidatas.find((e) => e.precio === extremo);
-    const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
-    if (!validarAfirmacion(afirmacion, registro)) return { ok: false, motivo: 'afirmacion-invalida', campo: 'precio' };
-    return { ok: true, afirmacion, entrada, motivo: 'comparacion-informativa' };
+    const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|costo)\b/;
+    const clausulasPrecio = norm.split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/).map((c) => c.trim()).filter(Boolean);
+    const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
+    const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
+    const hacerAfirmacion = (extremo) => {
+      const entradaExtremo = candidatas.find((e) => e.precio === extremo);
+      return { id_registro: entradaExtremo.id, tipo_hecho: 'precio', campo: 'precio', valor: entradaExtremo.precio };
+    };
+    const afirmaciones = [];
+    if (pideMin || !pideMax) afirmaciones.push(hacerAfirmacion(Math.min(...candidatas.map((e) => e.precio))));
+    if (pideMax) afirmaciones.push(hacerAfirmacion(Math.max(...candidatas.map((e) => e.precio))));
+    if (!afirmaciones.every((a) => validarAfirmacion(a, registro))) return { ok: false, motivo: 'afirmacion-invalida', campo: 'precio' };
+    const entrada = candidatas.find((e) => e.id === afirmaciones[0].id_registro);
+    return { ok: true, afirmacion: afirmaciones[0], afirmaciones, entrada, motivo: 'comparacion-informativa' };
   }
   if (!campo) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };
   const { tramos } = resolverEntidades(mensaje, registro);

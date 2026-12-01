@@ -136,11 +136,16 @@ async function rutaPrecioServicio(snapshot, mensaje) {
   const campos = seleccion.campos || (seleccion.campo ? [seleccion.campo] : []);
   const esPrecio = campos.includes('precio') || seleccion.motivo === 'diagnostico-ambiguo';
   const renderizar = () => {
-    const respuesta = respuestaDesdeAfirmacion(seleccion.afirmacion, snapshot.registro);
-    if (!respuesta.ok) return { reply: RESPUESTA_CERRADA, ruta: 'precio-servicio', puerta_ok: false, juez_ok: false, motivo: respuesta.motivo };
-    const guarda = validarTextoComercial(respuesta.texto, snapshot.registro, { campo: seleccion.afirmacion.campo, afirmacion: seleccion.afirmacion });
-    if (!guarda.ok) return { reply: RESPUESTA_CERRADA, ruta: 'precio-servicio', puerta_ok: false, juez_ok: false, motivo: 'plantilla-no-atomica' };
-    return { reply: respuesta.texto, ruta: 'precio-servicio', puerta_ok: true, juez_ok: false, motivo: seleccion.motivo, afirmacion_id: seleccion.afirmacion.id_registro };
+    const lista = seleccion.afirmaciones?.length ? seleccion.afirmaciones : [seleccion.afirmacion];
+    const textos = [];
+    for (const afirmacion of lista) {
+      const respuesta = respuestaDesdeAfirmacion(afirmacion, snapshot.registro);
+      if (!respuesta.ok) return { reply: RESPUESTA_CERRADA, ruta: 'precio-servicio', puerta_ok: false, juez_ok: false, motivo: respuesta.motivo };
+      const guarda = validarTextoComercial(respuesta.texto, snapshot.registro, { campo: afirmacion.campo, afirmacion });
+      if (!guarda.ok) return { reply: RESPUESTA_CERRADA, ruta: 'precio-servicio', puerta_ok: false, juez_ok: false, motivo: 'plantilla-no-atomica' };
+      textos.push(respuesta.texto);
+    }
+    return { reply: textos.join(' '), ruta: 'precio-servicio', puerta_ok: true, juez_ok: false, motivo: seleccion.motivo, afirmacion_id: seleccion.afirmacion.id_registro };
   };
   if (!snapshot.rutaPrecioActiva) {
     if (esPrecio) {
@@ -205,8 +210,9 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     }
     const sinModelo = clasificadorSinModelo(mensajeActual, snapshot.registro);
     if (sinModelo.ok) {
-      const respuesta = respuestaDesdeAfirmacion(sinModelo.afirmacion, snapshot.registro);
-      if (respuesta.ok) return { reply: respuesta.texto, ruta: 'sin-modelo', etiqueta: 1, confianza: 1, puerta_ok: true, juez_ok: false, motivo: 'lista-blanca' };
+      const lista = sinModelo.afirmaciones?.length ? sinModelo.afirmaciones : [sinModelo.afirmacion];
+      const textos = lista.map((a) => respuestaDesdeAfirmacion(a, snapshot.registro)).filter((r) => r.ok).map((r) => r.texto);
+      if (textos.length === lista.length) return { reply: textos.join(' '), ruta: 'sin-modelo', etiqueta: 1, confianza: 1, puerta_ok: true, juez_ok: false, motivo: 'lista-blanca' };
     }
     return { reply: RESPUESTA_CERRADA, ruta: 'sin-modelo', etiqueta: null, confianza: null, puerta_ok: true, juez_ok: false, motivo: sinModelo.motivo };
   }
@@ -227,8 +233,9 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     if (clas.motivo === 'error-modelo' || clas.motivo === 'sin-modelo' || clas.motivo === 'json-invalido') {
       const sinModelo = clasificadorSinModelo(mensajeActual, snapshot.registro);
       if (sinModelo.ok && snapshot.rutaPrecioActiva) {
-        const respuesta = respuestaDesdeAfirmacion(sinModelo.afirmacion, snapshot.registro);
-        if (respuesta.ok) return { reply: respuesta.texto, ruta: 'sin-modelo', etiqueta: 1, confianza: 1, puerta_ok: true, juez_ok: false, motivo: 'lista-blanca-tras-error' };
+        const lista = sinModelo.afirmaciones?.length ? sinModelo.afirmaciones : [sinModelo.afirmacion];
+        const textos = lista.map((a) => respuestaDesdeAfirmacion(a, snapshot.registro)).filter((r) => r.ok).map((r) => r.texto);
+        if (textos.length === lista.length) return { reply: textos.join(' '), ruta: 'sin-modelo', etiqueta: 1, confianza: 1, puerta_ok: true, juez_ok: false, motivo: 'lista-blanca-tras-error' };
       }
       // Sin clasificador, el selector determinista aún resuelve precio,
       // cobertura y aclaraciones sin modelo.

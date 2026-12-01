@@ -126,5 +126,5 @@ export function clasificadorSinModelo(mensaje, registro) {
   if (bloqueantes.length > 0) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
   if (!comparacionInformativa && marcadores.length > 0 && !seleccion.ok) return { ok: false, motivo: 'marcador-fuera-de-blanca' };
   if (!seleccion.ok || seleccion.afirmacion?.campo !== 'precio') return { ok: false, motivo: 'sin-precio-resuelto', seleccion };
-  return { ok: true, afirmacion: seleccion.afirmacion, motivo: 'lista-blanca' };
+  return { ok: true, afirmacion: seleccion.afirmacion, afirmaciones: seleccion.afirmaciones, motivo: 'lista-blanca' };
 }

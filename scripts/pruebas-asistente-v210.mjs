@@ -250,6 +250,7 @@ prueba('mixta elíptica va a ruta mixta', clasificadorSinModelo('¿Qué servicio
 prueba('mixta implementación va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Y la implementación?', registro).motivo === 'ruta-mixta');
 prueba('mixta SLA va a ruta mixta', clasificadorSinModelo('¿Qué servicio es más barato? ¿Y el SLA?', registro).motivo === 'ruta-mixta');
 prueba('cuesta más resuelve máximo', clasificadorSinModelo('¿Cuál cuesta más?', registro).afirmacion?.valor === 1833975);
+prueba('ambos extremos simultáneos', clasificadorSinModelo('¿Qué servicio es más barato? ¿Cuál cuesta más?', registro).afirmaciones?.length === 2);
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });
