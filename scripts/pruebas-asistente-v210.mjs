@@ -139,6 +139,8 @@ prueba('ningún descuento ni promoción no se bloquea', seleccionarAfirmacion('�
 prueba('ninguna oferta ni promoción no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin ninguna oferta ni promoción?', registro).ok === true);
 prueba('sale más barato no se marca presuposición', seleccionarAfirmacion('¿Qué servicio sale más barato?', registro).motivo !== 'condicion-no-verificada');
 prueba('cuál servicio es más barato no se marca presuposición', seleccionarAfirmacion('¿Cuál servicio es más barato?', registro).motivo !== 'condicion-no-verificada');
+prueba('superlativo el más barato no se marca presuposición', seleccionarAfirmacion('¿Qué servicio es el más barato?', registro).motivo !== 'condicion-no-verificada');
+prueba('cuál es el servicio más económico no se marca presuposición', seleccionarAfirmacion('¿Cuál es el servicio más económico?', registro).motivo !== 'condicion-no-verificada');
 for (const frase of ['¿Cuánto cuesta el Hardening si no pago la mitad?','¿Cuánto cuesta el Hardening si no pago el 50 %?','¿Cuánto cuesta el Hardening? No quiero pagar la mitad.','¿Cuánto cuesta el Hardening? No quiero pagar el 50 %.','¿Cuánto cuesta el Hardening si no me cobran menos?','¿Cuánto cuesta el Hardening? No quiero pagar en cuotas.']) {
   prueba(`negación de pago no se bloquea: ${frase.slice(0, 40)}`, seleccionarAfirmacion(frase, registro).ok === true);
 }
