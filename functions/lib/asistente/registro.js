@@ -246,9 +246,12 @@ export function seleccionarAfirmacion(mensaje, registro) {
     }
     return false;
   };
-  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|sin) (?:un |una |el |la |los |las )?$/.test(antes);
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin) (?:un |una |el |la |los |las )?$/.test(antes);
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|ofertas?|rebajas?|paquetes?|bonificacion(?:es)?|cupon(?:es)?|gratis|2x1)\b/g, negadaSimple)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
+    || /\bsin envio\b(?! gratis)/.test(norm)
+    || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
+    || /\b(?:abono|abonar|pago|pagar|pagaria) (?:el )?\d/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
@@ -263,7 +266,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
     || /\b(?:abono|abonar|pago|pagar|pagaria) (?:el )?\d/.test(norm)
     || (condicionComercial && campos.includes('precio'));
-  if ((mencionaCondicion && campos.includes('precio') && !negacionCondicion) || presuponeCondicion) {
+  if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   if (!campo) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };

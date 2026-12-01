@@ -83,6 +83,10 @@ prueba('promociones en plural presupone condición', seleccionarAfirmacion('¿Cu
 prueba('sin oferta pero con oferta bloquea por ocurrencia', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin oferta, pero con oferta?', registro).motivo === 'condicion-no-verificada');
 prueba('rebaja presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con rebaja?', registro).motivo === 'condicion-no-verificada');
 prueba('sin costo presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin costo?', registro).motivo === 'condicion-no-verificada');
+prueba('sin oferta no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin oferta?', registro).ok === true);
+prueba('si no hay descuento no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no hay descuento?', registro).ok === true);
+prueba('sin descuento pero con oferta bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con oferta?', registro).motivo === 'condicion-no-verificada');
+prueba('pago parcial con entidad presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago el 50 %?', registro).motivo === 'condicion-no-verificada');
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 
