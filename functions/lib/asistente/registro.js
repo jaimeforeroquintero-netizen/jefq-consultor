@@ -307,7 +307,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     || pagoParcialAfirmado()
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
-    || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
+    || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?)\b)|sin costo(?!\s+(?:adicional(?:es)?|de (?:implementacion|instalacion|configuracion|soporte))\b)|sin tarjeta|precio especial|tarifa preferencial)\b/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
@@ -316,7 +316,6 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
   const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
     || condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
-    || /\bprecio que me\b/.test(norm)
     || /\bprecio especial\b/.test(norm)
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
