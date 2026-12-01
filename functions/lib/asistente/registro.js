@@ -227,6 +227,14 @@ function esPreguntaDeCondicion(norm) {
   return condicion && existencia;
 }
 
+export function esComparacionInformativa(norm) {
+  const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
+  return new RegExp(`\\b(?:que|cual)\\b[^]*\\b(?:mas ${adjetivo}|menos|menor|menores|\\d+ menos)\\b`).test(norm)
+    || new RegExp(`\\bentre\\b[^]*\\b(?:mas ${adjetivo}|menos|menor|menores|\\d+ menos)\\b`).test(norm)
+    || new RegExp(`\\bmas ${adjetivo}\\b(?: [a-z]+){0,6} o\\b`).test(norm)
+    || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(norm);
+}
+
 export function seleccionarAfirmacion(mensaje, registro) {
   const norm = normalizarParaCoincidencia(mensaje);
   if (esPreguntaDeCondicion(norm)) {
@@ -235,9 +243,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
   }
   const { campo, campos } = detectarCampo(norm);
   const mencionaCondicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|condiciones especiales?)\b/.test(norm);
-  const comparacionInformativa = /\b(?:que|cual)\b[^]*\bmas (?:barato|economico)\b/.test(norm)
-    || /\bentre\b[^]*\bmas (?:barato|economico)\b/.test(norm)
-    || /\bmas (?:barato|economico)\b(?: [a-z]+){0,6} o\b/.test(norm);
+  const comparacionInformativa = esComparacionInformativa(norm);
   const condicionAfirmada = (patron, esNegada) => {
     for (const m of norm.matchAll(patron)) {
       const antes = norm.slice(Math.max(0, m.index - 24), m.index);
@@ -290,6 +296,17 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
+  }
+  if (comparacionInformativa && condicionComercial) {
+    return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
+  }
+  if (comparacionInformativa) {
+    const conPrecio = registro.entradas.filter((e) => Number.isInteger(e.precio));
+    const minimo = Math.min(...conPrecio.map((e) => e.precio));
+    const entrada = conPrecio.find((e) => e.precio === minimo);
+    const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
+    if (!validarAfirmacion(afirmacion, registro)) return { ok: false, motivo: 'afirmacion-invalida', campo: 'precio' };
+    return { ok: true, afirmacion, entrada, motivo: 'comparacion-informativa' };
   }
   if (!campo) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };
   const { tramos } = resolverEntidades(mensaje, registro);

@@ -1,7 +1,7 @@
 // Clasificador V2.10: enruta, no concede ni elige datos comerciales.
 
 import { normalizarParaCoincidencia } from './guardas.js';
-import { seleccionarAfirmacion } from './registro.js';
+import { esComparacionInformativa, seleccionarAfirmacion } from './registro.js';
 
 export const ESQUEMA_CLASIFICADOR_V210 = {
   type: 'object',
@@ -113,11 +113,8 @@ export function clasificadorSinModelo(mensaje, registro) {
   const norm = normalizarParaCoincidencia(original);
   const palabras = norm ? norm.split(' ') : [];
   if (palabras.length === 0 || palabras.length > 14) return { ok: false, motivo: 'fuera-de-lista-blanca' };
-  if (/[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
-  const comparacionInformativa = /\b(?:que|cual)\b[^]*\b(?:mas (?:barato|economico)|menos|menor)\b/.test(norm)
-    || /\bentre\b[^]*\b(?:mas (?:barato|economico)|menos|menor)\b/.test(norm)
-    || /\bmas (?:barato|economico)\b(?: [a-z]+){0,6} o\b/.test(norm)
-    || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor)\b/.test(norm);
+  const comparacionInformativa = esComparacionInformativa(norm);
+  if (!comparacionInformativa && /[0-9$%]/.test(original)) return { ok: false, motivo: 'con-digitos-o-simbolos' };
   if (!comparacionInformativa && !PALABRAS_PRECIO_BLANCA.some((p) => palabras.includes(p))) return { ok: false, motivo: 'sin-palabra-de-precio' };
   const seleccion = seleccionarAfirmacion(original, registro);
   if (seleccion.motivo === 'condicion-no-verificada') return { ok: false, motivo: 'marcador-fuera-de-blanca', seleccion };
