@@ -232,7 +232,9 @@ export function esConsultaMixta(mensaje) {
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
-  return clausulas.some((clausula) => {
+  const indiceComparacionPrincipal = clausulas.findIndex(esComparacionInformativa);
+  return clausulas.some((clausula, indice) => {
+    if (indice !== indiceComparacionPrincipal && /\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|valores|cotizacion|cotizaciones)\b(?:\s+(?:de|del|por|para)\s+[a-z]+(?:\s+[a-z]+){0,2}|\s+(?:total|mensual|anual|inicial|final|unitario|unitaria))\b/.test(clausula)) return true;
     if (esComparacionInformativa(clausula) && !/\b(?:acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan|soporte|sla)\b/.test(clausula)) return false;
     if (/\b(?:precio|precios|costo|costos|coste|costes|tarifa|tarifas|valor|valores|cotizacion|cotizaciones)\b/.test(clausula)) return true;
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan)\b/.test(clausula)) return true;
