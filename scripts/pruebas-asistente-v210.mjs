@@ -209,6 +209,13 @@ prueba('financiado en tres pagos bloquea', seleccionarAfirmacion('¿Cuánto cues
 prueba('menos riesgo en otra cláusula no es precio', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? ¿Qué servicio tiene menos riesgo?', registro).motivo !== 'comparacion-informativa');
 prueba('menos costoso es comparación de precio', seleccionarAfirmacion('¿Qué servicio es menos costoso?', registro).ok === true);
 prueba('menor costo es comparación de precio', seleccionarAfirmacion('¿Qué servicio tiene menor costo?', registro).ok === true);
+prueba('consulta mixta no devuelve solo mínimo', seleccionarAfirmacion('¿Qué servicio es más barato y cuál tiene menos riesgo?', registro).motivo !== 'comparacion-informativa');
+prueba('no se ofrecen descuentos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No se ofrecen descuentos.', registro).ok === true);
+prueba('no se ofrece plan de pagos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No se ofrece plan de pagos.', registro).ok === true);
+prueba('no se puede pagar en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No se puede pagar en cuotas.', registro).ok === true);
+prueba('no me interesa pagar en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? No me interesa pagar en cuotas.', registro).ok === true);
+prueba('pagaré en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Pagaré en tres cuotas.', registro).motivo === 'condicion-no-verificada');
+prueba('financiaré en tres cuotas bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening? Financiaré en tres cuotas.', registro).motivo === 'condicion-no-verificada');
 prueba('sin modelo sigue bloqueando condición afirmada', clasificadorSinModelo('¿Cuánto cuesta el Hardening con descuento?', registro).ok === false);
 
 const inventario = validarInventario({ texto_final: 'ignorar', afirmaciones: [{ id: 'c1', texto: 'El Hardening fortalece cuentas y navegadores.', referencia: 'hardening' }] });

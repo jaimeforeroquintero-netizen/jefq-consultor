@@ -261,9 +261,11 @@ export function seleccionarAfirmacion(mensaje, registro) {
   };
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
+    || /\bno se (?:ofrecen|ofrece|puede|pueden) (?:un |una |el |la |los |las )?$/.test(antes)
+    || /\bno me interesa (?:un |una |el |la )?$/.test(antes)
     || (/\bni (?:un |una |el |la |los |las )?$/.test(antes) && /\b(?:sin|no|ningun|ninguna)\b/.test(antes));
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:pago|pagos|pagas|paga|pagamos|pagan|pagar|pagare|pagaran|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b|aunque\b|porque\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|plazos|mensualidades|mensual|mensuales|\d+|por ciento|porcentaje)|(?:financiado|financiada|financiare|financiaran|financiar)(?: [a-z]+){0,3} (?:pagos|cuotas)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
       const cortes = [
@@ -274,7 +276,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
         { indice: antesCompleto.lastIndexOf(' porque '), largo: 8 },
       ].filter((c) => c.indice >= 0).sort((a, b) => b.indice - a.indice);
       const antes = cortes.length ? antesCompleto.slice(cortes[0].indice + cortes[0].largo) : antesCompleto;
-      const negada = /\bno (?:quiero |necesito |me |puedo |hay |ofrecen |ofrece )?$/.test(antes)
+      const negada = /\bno (?:quiero |necesito |me |puedo |hay |ofrecen |ofrece |se puede |se pueden |me interesa )?$/.test(antes)
         || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
         || /\bno\b[^]*\bni $/.test(antes)
         || /\bsin\b[^]*\bni $/.test(antes)
@@ -307,7 +309,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
   if (comparacionInformativa && condicionComercial) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
-  if (comparacionInformativa) {
+  const otraDimension = /\b(?:riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables)\b/.test(norm);
+  if (comparacionInformativa && !otraDimension) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
     let candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio)
@@ -315,7 +318,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
     if (mencionadas.length > 0 && candidatas.length === 0) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     if (candidatas.length === 0) candidatas = registro.entradas.filter((e) => Number.isInteger(e.precio));
     const todasResueltas = mencionadas.every((m) => candidatas.some((e) => e.id === m.id || (e.servicios || []).includes(m.id)));
-    if (!todasResueltas || candidatas.length < 2) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
+    const solicitaAlternativas = /\bentre\b/.test(norm) || /\bo\b/.test(norm);
+    if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const minimo = Math.min(...candidatas.map((e) => e.precio));
     const entrada = candidatas.find((e) => e.precio === minimo);
     const afirmacion = { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio };
