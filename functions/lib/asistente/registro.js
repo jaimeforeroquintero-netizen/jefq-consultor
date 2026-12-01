@@ -277,7 +277,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     }
     return false;
   };
-  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|no aplican|no aplica|no ofrecen|no ofrece|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:quiero|necesito) que me apliquen (?:un |una |el |la |ningun |ninguna )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes)
     || /\bno se (?:ofrecen|ofrece|puede|pueden) (?:un |una |el |la |los |las )?$/.test(antes)
@@ -318,8 +318,8 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
   const presuponeCondicion = String(mensaje || '').split(/[?.\n]/).some((oracion) => {
     const o = normalizarParaCoincidencia(oracion);
-    return /\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/.test(o)
-      && /\b(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(o)
+    return (/\b(?:ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo) (?:un |una |el |la )?(?:precio|tarifa|descuento|promocion|oferta|rebaja)\b/.test(o)
+      || /\b(?:precio|tarifa|descuento|promocion|oferta|rebaja) que me (?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o))
       && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
   })
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))

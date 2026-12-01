@@ -283,10 +283,10 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   if (esMixta) {
     const precioMixto = await rutaPrecioServicio(snapshot, mensajeActual, { permitirComparacionMixta: true });
     const generalMixta = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
-    if (precioMixto && precioMixto.ruta === 'precio-servicio' && generalMixta.ruta === 'general') {
+    if (precioMixto && precioMixto.ruta === 'precio-servicio' && precioMixto.puerta_ok === true && generalMixta.ruta === 'general') {
       return { reply: `${precioMixto.reply} ${generalMixta.reply}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: generalMixta.juez_ok, motivo: 'ruta-mixta-ambas-dimensiones' };
     }
-    if (precioMixto && precioMixto.ruta === 'precio-servicio') {
+    if (precioMixto && precioMixto.ruta === 'precio-servicio' && precioMixto.puerta_ok === true) {
       return { reply: `${precioMixto.reply} ${RESPUESTA_SIN_VERIFICAR}`, ruta: 'mixta', ...base, puerta_ok: true, juez_ok: false, motivo: 'ruta-mixta-segunda-dimension-sin-verificar' };
     }
     return { ...generalMixta, ...base, ruta: 'mixta', motivo: 'ruta-mixta-general' };
