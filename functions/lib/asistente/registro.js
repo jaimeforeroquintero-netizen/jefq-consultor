@@ -246,11 +246,12 @@ export function seleccionarAfirmacion(mensaje, registro) {
     }
     return false;
   };
-  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
+  const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
     || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
     || /\b(?:cobran|cobra|cobrar) (?:la )?mitad\b/.test(norm)
+    || /\b(?:cobran|cobra|cobrar) (?:el )?\d/.test(norm)
     || /\bmitad de precio\b/.test(norm)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
@@ -262,7 +263,7 @@ export function seleccionarAfirmacion(mensaje, registro) {
     && (/\b(?:no quiero|no necesito|sin) (?:un |una )?(?:descuento|envio gratis)\b/.test(norm)
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
   const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
-    || /\btengo (?:un |una )?(?:descuento|acuerdo)\b/.test(norm)
+    || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
     || condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || /\bprecio que me\b/.test(norm)
     || /\bprecio especial\b/.test(norm)

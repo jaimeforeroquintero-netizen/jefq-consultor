@@ -260,10 +260,6 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   // acuerdo o condición especial llega a la ruta general o de precio.
   const LEXICO_CONDICION = /(descuento|promoci[oó]n|oferta|gratis|2x1|mitad|rebaja|bonificaci[oó]n|cup[oó]n|precio especial|acuerdo|condici[oó]n especial|sin costo|primera vez gratis)/i;
   const seleccionGuarda = seleccionarAfirmacion(mensajeActual, snapshot.registro);
-  if (seleccionGuarda.motivo === 'condicion-legitima') {
-    const precioCondicion = await rutaPrecioServicio(snapshot, mensajeActual);
-    if (precioCondicion) return { ...precioCondicion, ...base };
-  }
   if (ruta !== 'fija-condicion' && ruta !== 'mixta' && seleccionGuarda.motivo === 'condicion-no-verificada') {
     return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
   }

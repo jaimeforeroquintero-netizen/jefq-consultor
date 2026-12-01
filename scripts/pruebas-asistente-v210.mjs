@@ -100,6 +100,9 @@ prueba('paquete incluido no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta
 prueba('cobran la mitad presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si me cobran la mitad?', registro).motivo === 'condicion-no-verificada');
 prueba('sin plan de pagos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin plan de pagos?', registro).ok === true);
 prueba('con el paquete incluido no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el paquete incluido?', registro).ok === true);
+prueba('cobran el 50 por ciento presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si me cobran el 50 %?', registro).motivo === 'condicion-no-verificada');
+prueba('no tengo descuento no se bloquea', seleccionarAfirmacion('No tengo descuento; ¿cuánto cuesta el Hardening?', registro).ok === true);
+prueba('no tengo plan de pagos no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no tengo plan de pagos?', registro).ok === true);
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 
