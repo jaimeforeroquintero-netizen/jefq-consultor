@@ -249,7 +249,8 @@ export function seleccionarAfirmacion(mensaje, registro) {
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
-    || /\bplan de pagos?\b/.test(norm)
+    || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
+    || /\b(?:cobran|cobra|cobrar) (?:la )?mitad\b/.test(norm)
     || /\bmitad de precio\b/.test(norm)
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
