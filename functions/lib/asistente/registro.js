@@ -249,16 +249,18 @@ export function seleccionarAfirmacion(mensaje, registro) {
   const negadaSimple = (antes) => /\b(?:no quiero|no necesito|no hay|no tengo|sin|ningun|ninguna) (?:un |una |el |la |los |las )?$/.test(antes)
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
   const pagoParcialAfirmado = () => {
-    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|pago parcial)\b/g;
+    const patron = /\b((?:hago|haces|hace|hacemos|hacen|hacer|realizo|realizas|realiza|realizamos|realizan|realizar|efectuo|efectuas|efectua|efectuamos|efectuan|efectuar) (?:el |un )?(?:pago|abono|anticipo)(?: (?!pero\b|y\b|o\b)[a-z]+){0,3} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|(?:pago|pagas|paga|pagamos|pagan|pagar|pagaria|pagarias|pagariamos|pagarian|abono|abonas|abona|abonamos|abonan|abonar|abonaria|anticipo|anticipas|anticipa|anticipamos|anticipan|anticipar|liquido|liquidas|liquida|liquidamos|liquidan|liquidar|cobro|cobras|cobra|cobramos|cobran|cobrar)(?: (?!pero\b|y\b|o\b)[a-z]+){0,4} (?:cuotas?|parcial|menos|mitad|\d+|por ciento|porcentaje)|pago parcial)\b/g;
     for (const m of norm.matchAll(patron)) {
       const antesCompleto = norm.slice(0, m.index);
-      const cortePero = antesCompleto.lastIndexOf(' pero ');
-      const corteY = antesCompleto.lastIndexOf(' y ');
-      let antes = antesCompleto;
-      if (cortePero > corteY) antes = antesCompleto.slice(cortePero + 6);
-      else if (corteY >= 0) antes = antesCompleto.slice(corteY + 3);
+      const cortes = [
+        { indice: antesCompleto.lastIndexOf(' pero '), largo: 6 },
+        { indice: antesCompleto.lastIndexOf(' y '), largo: 3 },
+        { indice: antesCompleto.lastIndexOf(' o '), largo: 3 },
+      ].filter((c) => c.indice >= 0).sort((a, b) => b.indice - a.indice);
+      const antes = cortes.length ? antesCompleto.slice(cortes[0].indice + cortes[0].largo) : antesCompleto;
       const negada = /\bno (?:quiero |necesito |me )?$/.test(antes)
         || /\bno (?:quiero |necesito )(?:hacer |realizar |efectuar )(?:el |un )?$/.test(antes)
+        || /\bno\b[^]*\bni $/.test(antes)
         || /\bsin (?:el |un )?$/.test(antes);
       if (!negada) return true;
     }
