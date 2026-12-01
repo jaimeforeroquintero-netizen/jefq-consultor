@@ -236,13 +236,12 @@ export function esConsultaMixta(mensaje) {
     if (esComparacionInformativa(clausula) && !/\b(?:acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan|soporte|sla)\b/.test(clausula)) return false;
     if (/\b(?:soporte|disponibilidad|rendimiento|compatibilidad|calidad|confiabilidad|riesgo|riesgos|duracion|dura|duran|plazo|incluye|incluyen|cobertura|alcance|entregables|implementacion|sla|certificacion|certificaciones|certificado|certificados|metodologia|entrega|entregas|requisito|requisitos|garantia|garantias|acepta|aceptan|permite|permiten|admite|admiten|pago|pagos|tarjeta|transferencia|pse|factura|facturacion|funciona|funcionan|cubre|cubren|protege|protegen|sirve|sirven|opera|operan)\b/.test(clausula)) return true;
     if (/\b(?:mas|menos|menor|menores|mejor|mayor|peor)\b/.test(clausula)) return true;
-    return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula)
-      && !/\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|barato|barata|economico|economica|menos|menor|sale|resulta)\b/.test(clausula);
+    return /\b(?:cual|que|cuanto|cuanta|cuantos|cuantas|como|donde|cuando|quien|quienes|por que|esta|estan|tiene|tienen|ofrece|ofrecen|cumple|cumplen|es|son|hay|cuenta|cuentan|tarda|tardan|tardar|demora|demoran|demorar|implementa|implementan|implementar|presta|prestan|prestar)\b/.test(clausula);
   });
 }
 
 export function esComparacionInformativa(norm) {
-  const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas|bajo|baja|bajos|bajas)';
+  const adjetivo = '(?:barato|barata|baratos|baratas|economico|economica|economicos|economicas)';
   const clausulas = norm.split(/\b(?:pero|aunque|porque)\b/);
   return clausulas.some((clausula) => {
     const subclausulas = clausula.split(/\b(?:que|cual)\b/);
@@ -251,6 +250,7 @@ export function esComparacionInformativa(norm) {
       const interrogativa = i > 0 || /\bentre\b[^]*\bmas\b/.test(sub);
       return (interrogativa && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
         || (contextoPrecio && new RegExp(`\\bmas ${adjetivo}\\b`).test(sub))
+        || (contextoPrecio && /\bmas (?:bajo|baja|bajos|bajas)\b/.test(sub))
         || (contextoPrecio && /\b(?:menos|menor|menores|\d+ menos)\b/.test(sub))
         || /\b(?:sale|resulta|cuesta)\b(?: [a-z]+){0,3} (?:menos|menor|menores|\d+ menos)\b/.test(sub)
         || /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))/.test(sub)
@@ -323,7 +323,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
       && !/\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron)\b/.test(o);
   })
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
-    || condicionAfirmada(/\b(?:(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)|(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo))\b/g, (antes) => /\b(?:no|nunca|jamas) (?:me )?$/.test(antes))
+    || condicionAfirmada(/\b(?:(?:me )?(?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo) (?:el |la |un |una )?(?:precio|tarifa)|(?:precio|tarifa) que me (?:revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo))\b/g, (antes) => /\b(?:no|nunca|jamas) (?:me )?$/.test(antes) || /\bno (?:se|recuerdo) si (?:me )?$/.test(antes))
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
