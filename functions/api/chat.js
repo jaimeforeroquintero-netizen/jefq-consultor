@@ -279,11 +279,8 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
     }
     return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'condicion-no-verificada' };
   }
-  if (ruta === 'mixta') {
-    const mixta = await rutaMixta(env, modelo, presupuesto, snapshot, clasificacion, mensajeActual);
-    return { ...mixta, ...base };
-  }
-  if (clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta') {
+  const esMixta = ruta === 'mixta' || clasificadorSinModelo(mensajeActual, snapshot.registro).motivo === 'ruta-mixta';
+  if (esMixta) {
     const precioMixto = await rutaPrecioServicio(snapshot, mensajeActual, { permitirComparacionMixta: true });
     const generalMixta = await rutaGeneral(env, modelo, presupuesto, snapshot, mensajeActual);
     if (precioMixto && precioMixto.ruta === 'precio-servicio' && generalMixta.ruta === 'general') {
