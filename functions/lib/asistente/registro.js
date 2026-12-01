@@ -309,7 +309,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     || pagoParcialAfirmado()
     || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || condicionAfirmada(/\b(cuota inicial(?: [a-z]+){0,3} (?:\d+|mitad|por ciento|porcentaje))\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
-    || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?|de (?:implementacion|instalacion|configuracion|soporte))\b)|sin costo(?!\s+(?:adicional(?:es)?|de (?:implementacion|instalacion|configuracion|soporte))\b))\b/.test(norm)
+    || /\b(?:sin cargos?(?!\s+(?:adicional(?:es)?|ocultos?|(?:de|por) (?:implementacion|instalacion|configuracion|soporte))\b)|sin costo(?!\s+(?:adicional(?:es)?|(?:de|por) (?:implementacion|instalacion|configuracion|soporte))\b))\b/.test(norm)
     || condicionAfirmada(/\b(precio especial|tarifa preferencial)\b/g, negadaSimple)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
@@ -318,8 +318,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
       || /\bno es (?:mas )?(?:barato|economico)\b/.test(norm) || comparacionInformativa);
   const presuponeCondicion = condicionAfirmada(/\b(ofrecieron|ofrecio|acordado|acordada|pactado|pactada|prometieron|prometio|me dieron|cliente antiguo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || condicionAfirmada(/\b(tengo (?:un |una )?(?:descuento|acuerdo))\b/g, (antes) => /\bno $/.test(antes))
-    || condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
-    || /\bprecio especial\b/.test(norm)
+    || (/\b(?:precio|tarifa)\b/.test(norm) && condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes)))
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
@@ -328,6 +327,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
   }
   const otraDimension = esConsultaMixta(mensaje);
+  if (comparacionInformativa && otraDimension && /\b(?:acepta|aceptan|permite|permiten|admite|admiten|tarjeta|transferencia|pse|factura|facturacion)\b/.test(norm)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
   if (comparacionInformativa && (!otraDimension || permitirComparacionMixta)) {
     const { tramos } = resolverEntidades(mensaje, registro);
     const mencionadas = tramos.flatMap((t) => t.entradas);
