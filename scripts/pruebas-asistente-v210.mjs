@@ -106,6 +106,9 @@ prueba('no tengo plan de pagos no se bloquea', seleccionarAfirmacion('¿Cuánto 
 prueba('pago en dos cuotas presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si pago en dos cuotas?', registro).motivo === 'condicion-no-verificada');
 prueba('cobran menos presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si me cobran menos?', registro).motivo === 'condicion-no-verificada');
 prueba('no pago en cuotas no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si no pago en cuotas?', registro).ok === true);
+for (const frase of ['¿Cuánto cuesta el Hardening si no pago la mitad?','¿Cuánto cuesta el Hardening si no pago el 50 %?','¿Cuánto cuesta el Hardening? No quiero pagar la mitad.','¿Cuánto cuesta el Hardening? No quiero pagar el 50 %.','¿Cuánto cuesta el Hardening si no me cobran menos?','¿Cuánto cuesta el Hardening? No quiero pagar en cuotas.']) {
+  prueba(`negación de pago no se bloquea: ${frase.slice(0, 40)}`, seleccionarAfirmacion(frase, registro).ok === true);
+}
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
 prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
 

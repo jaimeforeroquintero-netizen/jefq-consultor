@@ -250,14 +250,10 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || /\bno (?:me )?(?:ofrecieron|ofrecio|prometieron|prometio|dieron) (?:ningun |ninguna )?$/.test(antes);
   const condicionComercial = condicionAfirmada(/\b(envio gratis|descuentos?|promocion(?:es)?|promos?|ofertas?|rebajas?|bonificacion(?:es)?|cupon(?:es)?|acuerdos?|condicion(?:es)? especial(?:es)?|gratis|2x1)\b/g, negadaSimple)
     || condicionAfirmada(/\b(plan de pagos?)\b/g, negadaSimple)
-    || /\b(?:cobran|cobra|cobrar) (?:la )?mitad\b/.test(norm)
-    || /\b(?:cobran|cobra|cobrar) (?:el )?\d/.test(norm)
-    || condicionAfirmada(/\b((?:pago|pagar|pagaria|cobran|cobra|cobrar)(?: [a-z]+){0,3} (?:cuotas?|menos|mitad|\d+))\b/g, (antes) => /\bno $/.test(antes))
-    || /\bmitad de precio\b/.test(norm)
+    || condicionAfirmada(/\b((?:pago|pagar|pagaria|abono|abonar|anticipo|cobran|cobra|cobrar)(?: [a-z]+){0,4} (?:cuotas?|menos|mitad|\d+|por ciento|porcentaje))\b/g, (antes) => /\bno (?:quiero |me )?$/.test(antes))
+    || condicionAfirmada(/\b(mitad de precio)\b/g, (antes) => /\b(?:no|sin) $/.test(antes))
     || /\b(?:sin cargos?|sin tarjeta|sin costo|precio especial|tarifa preferencial)\b/.test(norm)
     || /\bsin envio\b(?! gratis)/.test(norm)
-    || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
-    || /\b(?:abono|abonar|pago|pagar|pagaria) (?:el )?\d/.test(norm)
     || condicionAfirmada(/\b(barato|economico)\b/g, (antes, despues) => /\bno es (?:mas )?$/.test(antes)
       || /^\s*que\b/.test(despues) || comparacionInformativa);
   const negacionCondicion = !condicionComercial
@@ -268,9 +264,6 @@ export function seleccionarAfirmacion(mensaje, registro) {
     || condicionAfirmada(/\b(revalido|revalidaron|garantizo|garantizaron|aseguro|aseguraron|reservo|reservaron|mantuvieron|mantuvo)\b/g, (antes) => /\bno (?:me )?$/.test(antes))
     || /\bprecio que me\b/.test(norm)
     || /\bprecio especial\b/.test(norm)
-    || /\b(?:pago|pagaria|pagar) (?:menos|la mitad)\b/.test(norm)
-    || /\b(?:abono|abonar|anticipo|cuota inicial)\b[^.]{0,24}\b(?:50|mitad|por ciento|porcentaje)\b/.test(norm)
-    || /\b(?:abono|abonar|pago|pagar|pagaria) (?:el )?\d/.test(norm)
     || (condicionComercial && campos.includes('precio'));
   if ((mencionaCondicion && campos.includes('precio') && condicionComercial) || presuponeCondicion) {
     return { ok: false, motivo: 'condicion-no-verificada', campo, campos };
