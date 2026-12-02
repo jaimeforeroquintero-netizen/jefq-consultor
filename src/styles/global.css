@@ -1305,3 +1305,9 @@ img,video{max-width:100%}
 .hero-dots i{width:15px;height:15px;border:2px solid #fff}
 .visual{max-width:420px;justify-self:end}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr;padding-top:56px;padding-bottom:72px}.visual{max-width:none;justify-self:stretch}}
+
+/* Diseño de referencia con información JEFQ (2026-12-02) */
+.topbar-inner{justify-content:flex-end;gap:26px}
+.hero h1 span{color:#7FC4E8}
+.hero .button.primary{text-transform:none;letter-spacing:.03em}
+.eyebrow{margin-bottom:18px}
