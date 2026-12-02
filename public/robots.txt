@@ -35,4 +35,7 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
+User-agent: Cloudflare-AI-Search
+Allow: /
+
 Sitemap: https://jefq-consultor.pages.dev/sitemap-index.xml

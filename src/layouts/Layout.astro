@@ -68,6 +68,8 @@ const schema = {
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
   <link rel="canonical" href={canonical} />
+  <link rel="search" href={baseUrl + "/.well-known/search"} title="Search for Agents" />
+  <meta name="ai-search" content={baseUrl + "/.well-known/search"} />
   <link rel="icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

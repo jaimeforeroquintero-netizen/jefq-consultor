@@ -2,36 +2,42 @@
 
 > NOTA DE MANTENIMIENTO: los precios de este archivo se sincronizan a mano desde src/data/precios.ts; verificar con node scripts/verificar-precios.mjs.
 > JEFQ Consultor es una consultoría de ciberseguridad para PYMES en Colombia, liderada por Jaime Forero.
-> Ofrece diagnóstico de seguridad, pruebas autorizadas, hardening e informes ejecutivos que la gerencia sí entiende.
+> Ofrece diagnóstico de seguridad, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
 > Atiende en Bogotá y toda Colombia, con atención remota. Todas las pruebas se hacen únicamente con autorización escrita.
+> Búsqueda para agentes: https://jefq-consultor.pages.dev/.well-known/search
 
 ## Páginas clave
 
-- [Inicio](https://jefq-consultor.pages.dev/): qué es JEFQ Consultor, servicios, metodología y planes con precios en COP.
+- [Inicio](https://jefq-consultor.pages.dev/): qué es JEFQ Consultor, servicios, metodología, planes con precios en COP y promoción de lanzamiento.
 - [Valoración en línea](https://jefq-consultor.pages.dev/valoracion): valoración inicial orientativa para saber qué servicio se ajusta a su organización, sin compromiso.
-- [Diagnóstico de seguridad](https://jefq-consultor.pages.dev/servicios/diagnostico-seguridad): diagnóstico de ciberseguridad para PYMES en Bogotá y Colombia, con revisión priorizada, informe ejecutivo y plan de mejora. Incluye consultoría remota por horas.
+- [Servicios](https://jefq-consultor.pages.dev/servicios): diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
+- [Diagnóstico de seguridad](https://jefq-consultor.pages.dev/servicios/diagnostico-seguridad): diagnóstico de ciberseguridad para PYMES en Bogotá y Colombia, con revisión priorizada, informe ejecutivo y plan de mejora.
+- [Herramientas probadas](https://jefq-consultor.pages.dev/herramientas-probadas): veredictos en lenguaje claro sobre herramientas de seguridad e IA, incluida Trivy.
 - [Quién soy](https://jefq-consultor.pages.dev/quien-soy): Jaime Forero, consultor en ciberseguridad para PYMES en Colombia: trayectoria y principios de trabajo.
 - [Preguntas frecuentes](https://jefq-consultor.pages.dev/preguntas-frecuentes): respuestas sobre alcance, autorización, entregables, precios y proceso.
-- [Servicios](https://jefq-consultor.pages.dev/servicios): catálogo de servicios: diagnóstico, hardening, pruebas autorizadas e informes técnicos.
 - [Blog](https://jefq-consultor.pages.dev/blog): artículos sobre ciberseguridad práctica para organizaciones colombianas.
 
 ## Planes y precios (COP)
 
-- Plan Esencial: desde $400.425 COP. Diagnóstico de ciberseguridad para PYMES.
-- Plan PYME: desde $912.475 COP. Diagnóstico ampliado con priorización y acompañamiento.
-- Plan Integral: desde $1.833.975 COP. Cobertura integral: diagnóstico, pruebas autorizadas, hardening e informes.
+- Diagnóstico Esencial: desde $400.425 COP.
+- Evaluación PYME: $912.475 COP.
+- Seguridad Integral: $1.833.975 COP.
+- Consultoría remota: $123.975 COP por hora.
+- Hardening: $297.825 COP.
+- Seguridad para IA: desde $400.425 COP.
+- Promoción de lanzamiento: el Diagnóstico Esencial pagado se abona por $400.425 COP a Evaluación PYME o Seguridad Integral si se contrata dentro de los 60 días siguientes a la entrega del informe. Aplica a los primeros 3 clientes, vigente hasta el 2 de marzo de 2027, un abono por cliente, no transferible ni acumulable.
 - Los importes publicados son orientativos; la propuesta confirma el precio final y los impuestos aplicables.
 
 ## Preguntas frecuentes
 
 ### ¿Qué es JEFQ Consultor?
-Una consultoría de ciberseguridad para PYMES en Colombia. Diagnóstico, pruebas autorizadas, hardening e informes accionables.
+Una consultoría de ciberseguridad para PYMES en Colombia. Diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
 
 ### ¿Para quién es el servicio?
 Para PYMES y organizaciones colombianas que necesitan saber dónde están expuestas y cómo corregirlo con prioridades claras.
 
 ### ¿Cuánto cuesta?
-Plan Esencial desde $400.425 COP, Plan PYME desde $912.475 COP y Plan Integral desde $1.833.975 COP. La propuesta confirma el precio final.
+Diagnóstico Esencial desde $400.425 COP, Evaluación PYME $912.475 COP, Seguridad Integral $1.833.975 COP, consultoría remota $123.975 COP por hora, Hardening $297.825 COP y Seguridad para IA desde $400.425 COP. La propuesta confirma el precio final.
 
 ### ¿Cómo se contrata?
 Primero una valoración inicial (en línea o por WhatsApp), luego una propuesta con alcance documentado. Nada inicia sin autorización.
@@ -51,6 +57,5 @@ No. Es orientativa y sirve para determinar si existe un alcance adecuado para am
 ## Contacto
 
 - Correo: jefqconsultor@gmail.com
-- WhatsApp: a través del botón de contacto en https://jefq-consultor.pages.dev/ (canal /api/whatsapp)
-- X/Twitter: @JaimeByte
+- WhatsApp: @JaimeByte — https://wa.me/JaimeByte
 - Cobertura: Bogotá y toda Colombia · Atención remota
