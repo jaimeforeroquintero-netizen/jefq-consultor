@@ -74,6 +74,10 @@ prueba('no es barato no se bloquea', seleccionarAfirmacion('¿Cuánto cuesta el 
 prueba('negación parcial no neutraliza otra condición afirmada', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con envío gratis?', registro).motivo === 'condicion-no-verificada');
 prueba('abono del 50 por ciento presupone condición', seleccionarAfirmacion('¿Cuánto cuesta el Hardening si abono el 50 %?', registro).motivo === 'condicion-no-verificada');
 prueba('comparación informativa no se marca presuposición', seleccionarAfirmacion('¿Qué servicio es más barato?', registro).motivo !== 'condicion-no-verificada');
+prueba('complemento con la instalación adjunta magnitud instalada', seleccionarAfirmacion('¿Qué servicio es más barato, con la instalación?', registro, { permitirComparacionMixta: true }).motivo === 'sin-precio');
+prueba('complemento instalación incluida adjunta magnitud instalada', seleccionarAfirmacion('¿Qué servicio es más barato, instalación incluida?', registro, { permitirComparacionMixta: true }).motivo === 'sin-precio');
+prueba('pregunta independiente de instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato y cuál incluye instalación?', registro, { permitirComparacionMixta: true }).ok === true);
+prueba('exclusión de instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin contar el costo de instalación?', registro).ok === true);
 prueba('promoción afirmada tras negación parcial bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con promoción?', registro).motivo === 'condicion-no-verificada');
 prueba('pago del 50 por ciento presupone condición', seleccionarAfirmacion('¿Cuánto cuesta si pago el 50 %?', registro).motivo === 'condicion-no-verificada');
 prueba('ofrecen descuento es pregunta legítima', seleccionarAfirmacion('¿Ofrecen descuento?', registro).ok === true);

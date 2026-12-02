@@ -232,8 +232,16 @@ export function excluyeInstalacion(c) {
 }
 
 function segmentarConsulta(mensaje) {
-  return String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b|\bo\b(?=\s+(?:cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]nto|qu[eé]|cu[aá]ndo|qui[eé]n)\b)/i)
+  const segmentos = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b|\bo\b(?=\s+(?:cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]nto|qu[eé]|cu[aá]ndo|qui[eé]n)\b)/i)
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
+  const esComplementoDependienteInstalacion = (c) => /\b(?:instalacion|instalar|instalada|instalado)\b/.test(c)
+    && /^(?:con|sin|incluyendo|excluyendo|instalacion)\b/.test(c)
+    && !/\b(?:cual|cuales|que|como|donde|cuanto|cuanta|cuantos|cuantas|cuando|quien|quienes)\b/.test(c);
+  return segmentos.reduce((acc, segmento) => {
+    if (acc.length > 0 && esComplementoDependienteInstalacion(segmento)) acc[acc.length - 1] += ` ${segmento}`;
+    else acc.push(segmento);
+    return acc;
+  }, []);
 }
 
 export function esConsultaMixta(mensaje) {
