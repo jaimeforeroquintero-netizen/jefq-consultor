@@ -1228,3 +1228,14 @@ img,video{max-width:100%}
 .hero-world{opacity:.46}
 .hero::after{background:linear-gradient(90deg,rgba(8,24,49,.62) 0%,rgba(8,24,49,.30) 45%,rgba(8,24,49,.22) 70%,rgba(8,24,49,.48) 100%)}
 @media (max-width:680px){.hero-world{opacity:.30}}
+
+/* Héroe como referencia: fondo oscuro, mapa gris amplio, cuadro JEFQ original (2026-12-02) */
+.hero{background:radial-gradient(circle at 88% 26%,rgba(200,16,46,.20),transparent 34rem),radial-gradient(circle at 12% 90%,rgba(200,16,46,.10),transparent 26rem),#07090D}
+.hero-world{opacity:.52;filter:grayscale(.2)}
+.hero::after{background:linear-gradient(90deg,rgba(7,9,13,.72) 0%,rgba(7,9,13,.34) 44%,rgba(7,9,13,.16) 70%,rgba(7,9,13,.42) 100%)}
+.hero h1 span{color:#FFFFFF;text-shadow:none}
+.hero .button.primary{background:#FFFFFF;color:#111111;border-radius:999px;box-shadow:none}
+.hero .button.primary:hover{background:#E8EDF3}
+.hero .button.secondary{border-radius:999px;border:1px solid rgba(255,255,255,.75);color:#FFFFFF;background:transparent}
+.hero-copy>p{color:#E6EAF0}
+@media (max-width:680px){.hero-world{opacity:.34}.hero::after{background:linear-gradient(180deg,rgba(7,9,13,.78),rgba(7,9,13,.55))}}
