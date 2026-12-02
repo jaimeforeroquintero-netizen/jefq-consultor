@@ -1239,3 +1239,8 @@ img,video{max-width:100%}
 .hero .button.secondary{border-radius:999px;border:1px solid rgba(255,255,255,.75);color:#FFFFFF;background:transparent}
 .hero-copy>p{color:#E6EAF0}
 @media (max-width:680px){.hero-world{opacity:.34}.hero::after{background:linear-gradient(180deg,rgba(7,9,13,.78),rgba(7,9,13,.55))}}
+
+/* Mapa mundial fotográfico traslúcido tras la información (2026-12-02) */
+.hero-world{object-fit:cover;object-position:center;opacity:.92;filter:none}
+.hero::after{background:linear-gradient(90deg,rgba(7,9,13,.58) 0%,rgba(7,9,13,.26) 45%,rgba(7,9,13,.12) 72%,rgba(7,9,13,.34) 100%)}
+@media (max-width:680px){.hero-world{opacity:.8}.hero::after{background:linear-gradient(180deg,rgba(7,9,13,.72),rgba(7,9,13,.52))}}
