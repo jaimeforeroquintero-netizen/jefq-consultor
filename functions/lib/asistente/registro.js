@@ -231,9 +231,13 @@ export function excluyeInstalacion(c) {
   return /\bsin (?:la )?instalacion\b/.test(c) || /\bsin incluir(?: la)? instalacion\b/.test(c) || /\bsin instalar(?:lo|la|los|las)?\b/.test(c) || /\bsin (?:contar|considerar) (?:la )?instalacion\b/.test(c) || /\bsin (?:(?:incluir|contar|considerar) )?(?:(?:el|los) )?(?:costo|costos|coste|costes|gasto|gastos|valor|valores) de instalacion\b/.test(c) || /\bexcluyendo (?:la )?instalacion\b/.test(c) || /\bsin instalacion incluida\b/.test(c);
 }
 
-export function esConsultaMixta(mensaje) {
-  const clausulas = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b|\bo\b(?=\s+(?:cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]nto|qu[eé]|cu[aá]ndo|qui[eé]n)\b)/i)
+function segmentarConsulta(mensaje) {
+  return String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b|\bo\b(?=\s+(?:cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]nto|qu[eé]|cu[aá]ndo|qui[eé]n)\b)/i)
     .map((cruda) => normalizarParaCoincidencia(cruda)).filter(Boolean);
+}
+
+export function esConsultaMixta(mensaje) {
+  const clausulas = segmentarConsulta(mensaje);
   const hayPrecio = clausulas.some((clausula) => esComparacionInformativa(clausula));
   if (!hayPrecio) return false;
   const mencionaInstalacion = (c) => /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable)\b/.test(c) && !excluyeInstalacion(c);
@@ -357,9 +361,7 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     if (!todasResueltas || candidatas.length < 2 || (solicitaAlternativas && mencionadas.length < 2)) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const patronMaxima = /\b(?:cuesta|cuestan|vale|valen|sale|resulta|cobra|cobran) mas\b(?!\s+(?:trabajo|esfuerzo|tiempo))|\bmas (?:caro|cara|caros|caras|costoso|costosa|costosos|costosas)\b|\bmayor (?:precio|precios|costo|costos|coste|costes)\b/;
     const esComparacionDeCosteDeInstalacion = (c) => /\b(?:cuesta|cuestan|cobra|cobran) (?:mas|menos) (?:por )?(?:instalar|la instalacion)\b/.test(c) || /\b(?:mayor|menor|mas|menos) (?:precio|precios|costo|costos|coste|costes) de instalacion\b/.test(c);
-    const clausulasPrecio = String(mensaje || '').split(/[,;?.\n]|\b(?:y|pero|aunque|porque)\b/i).map((c) => normalizarParaCoincidencia(c)).filter(Boolean).filter((c) => { const mencionaInstalacion = /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable|instalada|instalado)\b/.test(c); return !esComparacionDeCosteDeInstalacion(c) && (!mencionaInstalacion || excluyeInstalacion(c)); });
-    const segmentosComa = String(mensaje || '').split(',').map((c) => normalizarParaCoincidencia(c));
-    if (segmentosComa.slice(1).some((s) => /\b(?:incluyendo (?:la )?instalacion|instalacion incluida|con (?:la )?instalacion incluida)\b/.test(s) && !/\b(?:cual|cuales|que|como|donde|cuanto|cuando|quien)\b/.test(s) && !/\bsin instalacion incluida\b/.test(s))) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
+    const clausulasPrecio = segmentarConsulta(mensaje).filter((c) => { const mencionaInstalacion = /\b(?:instalacion(?:es)?|instalar(?:lo|la|los|las|se)?|instala(?:n|do|da|dos|das)?|instalable|instalada|instalado)\b/.test(c); return !esComparacionDeCosteDeInstalacion(c) && (!mencionaInstalacion || excluyeInstalacion(c)); });
     if (!clausulasPrecio.some((c) => esComparacionInformativa(c))) return { ok: false, motivo: 'sin-precio', campo: 'precio' };
     const pideMax = clausulasPrecio.some((c) => patronMaxima.test(c));
     const pideMin = clausulasPrecio.some((c) => esComparacionInformativa(c) && !patronMaxima.test(c));
