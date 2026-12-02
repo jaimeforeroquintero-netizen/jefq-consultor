@@ -68,4 +68,32 @@ export const herramientasProbadas: HerramientaProbada[] = [
       "Si su empresa ya habla con clientes a través de una IA, garak es la forma más barata y seria de saber si esa IA se puede manipular antes de que alguien lo haga en serio. No es magia ni es una certificación: es un examen honesto que muestra dónde falla el modelo. En JEFQ lo vemos como el primer paso obligatorio antes de poner un chatbot frente a sus clientes, y como complemento del análisis humano, que es el que decide qué riesgo importa de verdad.",
     fuente: { texto: "Repositorio oficial: github.com/NVIDIA/garak", url: "https://github.com/NVIDIA/garak" },
   },
+  {
+    slug: "trivy",
+    nombre: "Trivy",
+    fecha: "Noviembre 2026",
+    categoria: "Seguridad de aplicaciones (escáner de vulnerabilidades)",
+    queEs:
+      "Trivy es un escáner gratuito y de código abierto, mantenido por Aqua Security, que revisa los programas y servidores de su empresa buscando fallas conocidas. Examina contenedores, archivos, repositorios de código y configuraciones, y avisa si encuentra versiones vulnerables, claves secretas expuestas o ajustes peligrosos. Es como pasar una lista de fallas ya conocidas sobre todo lo que su empresa publica, antes de que un atacante las aproveche.",
+    paraQuien: [
+      "Empresas que publican aplicaciones o sitios web y quieren saber si usan piezas con fallas ya conocidas",
+      "Equipos de TI y de desarrollo que quieren revisar cada cambio antes de publicarlo",
+      "Dueños de pyme sin equipo técnico: no es para operarla usted mismo, es para exigirle a quien le hizo su página o su sistema que demuestre que pasó esta revisión",
+    ],
+    loBueno: [
+      "Gratis y de código abierto (licencia Apache 2.0): cualquiera puede revisar lo que hace por dentro",
+      "Con un solo programa revisa contenedores, archivos, repositorios de código y configuraciones en busca de fallas conocidas",
+      "También detecta claves y contraseñas que quedaron expuestas por error en el código",
+      "Se puede dejar trabajando solo en cada publicación, para que ningún cambio salga sin revisión",
+    ],
+    limitaciones: [
+      "Solo encuentra fallas ya conocidas y registradas: no descubre errores nuevos en el código que su empresa escribió",
+      "A veces avisa de problemas que en su caso no se pueden aprovechar, y no corrige nada: cada aviso hay que revisarlo y arreglarlo a mano",
+      "En marzo de 2026 su propia distribución fue atacada y circuló una versión maliciosa; por eso hay que instalarlo solo desde su fuente oficial y en una versión verificada",
+      "Solo debe usarse sobre sistemas propios o con autorización explícita y por escrito",
+    ],
+    veredicto:
+      "Trivy es una de las revisiones más útiles y baratas que una empresa puede exigir antes de publicar su página o su sistema: encuentra rápido las fallas conocidas y las claves expuestas que más daño hacen. No es una garantía de seguridad ni reemplaza la revisión de una persona: solo cubre lo ya conocido y hay que instalarlo con cuidado, desde su fuente oficial. En JEFQ lo vemos como un paso básico y obligatorio en cada publicación, acompañado siempre de criterio humano para decidir qué aviso importa de verdad.",
+    fuente: { texto: "Repositorio oficial: github.com/aquasecurity/trivy", url: "https://github.com/aquasecurity/trivy" },
+  },
 ];
