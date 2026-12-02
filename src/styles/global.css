@@ -1216,3 +1216,10 @@ img,video{max-width:100%}
 .nav-cta{border-radius:999px !important;padding:13px 24px !important}
 .hero-globe{position:absolute;left:-3%;top:6%;width:min(660px,86vw);height:auto;opacity:.20;z-index:1;pointer-events:none;filter:drop-shadow(0 0 26px rgba(127,196,232,.35))}
 @media (max-width:680px){.topbar-inner{justify-content:center}.topbar-links a{padding:0 8px;font-size:.64rem}.hero-globe{left:-22%;top:2%;opacity:.16}}
+
+/* Mapa mundial de fondo del héroe (2026-12-02) */
+.hero-world{position:absolute;inset:0;width:100%;height:100%;opacity:.34;z-index:0;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,49,.90) 0%,rgba(8,24,49,.55) 42%,rgba(8,24,49,.30) 68%,rgba(8,24,49,.62) 100%);z-index:1;pointer-events:none}
+.hero-canvas{z-index:1}
+.hero-grid{z-index:2}
+@media (max-width:680px){.hero-world{opacity:.24}.hero::after{background:linear-gradient(180deg,rgba(8,24,49,.82),rgba(8,24,49,.58))}}
