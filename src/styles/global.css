@@ -1248,3 +1248,19 @@ img,video{max-width:100%}
 /* Continentes más traslúcidos (2026-12-02) */
 .hero-world{opacity:.52}
 @media (max-width:680px){.hero-world{opacity:.42}}
+
+/* Encabezado igual a la referencia, cuadro original JEFQ a la derecha (2026-12-02) */
+.topbar{display:none}
+.header{background:#FFFFFF;border-bottom:1px solid #E3E9F1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-shield{width:30px;height:30px;flex:0 0 auto}
+.brand-text{font-size:1.25rem;letter-spacing:.02em;color:#111111;white-space:nowrap}
+.brand-text b{font-weight:800;color:#111111}
+.brand-text strong{font-weight:800;color:#E01B22}
+.menu>a{color:#111111;font-weight:500}
+.hero{padding:64px 0 72px}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;letter-spacing:-.01em;max-width:640px}
+.hero-copy>p{max-width:560px;font-size:1.08rem;line-height:1.55;color:#F2F5F9}
+.hero .button.primary{text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;padding:16px 26px}
+.hero .button.secondary{padding:16px 26px}
+@media (max-width:680px){.brand-text{font-size:1.05rem}.hero h1{font-size:2.4rem}}
