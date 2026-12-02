@@ -1203,3 +1203,16 @@ img,video{max-width:100%}
 .news-grid [data-reveal]:nth-child(3){transition-delay:.18s}
 @media(max-width:900px){.news-grid{grid-template-columns:1fr}.news-media{height:210px}}
 @media(prefers-reduced-motion:reduce){.news-card,.news-media img,.news-media:after,.news-body b i{transition:none}}
+
+/* Encabezado tipo portal + globo traslúcido (2026-12-02) */
+.topbar{background:#050505;color:#FFFFFF}
+.topbar-inner{justify-content:flex-end;min-height:38px}
+.topbar-links{display:flex;gap:0;align-items:center;flex-wrap:wrap}
+.topbar-links a{color:#FFFFFF;text-decoration:none;text-transform:uppercase;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:0 14px;border-right:1px solid rgba(255,255,255,.35)}
+.topbar-links a:last-child{border-right:0;padding-right:0}
+.topbar-links a:hover{color:#7FC4E8}
+.header{background:#FFFFFF;border-bottom:1px solid #E3E9F1}
+.menu>a{font-weight:500}
+.nav-cta{border-radius:999px !important;padding:13px 24px !important}
+.hero-globe{position:absolute;left:-3%;top:6%;width:min(660px,86vw);height:auto;opacity:.20;z-index:1;pointer-events:none;filter:drop-shadow(0 0 26px rgba(127,196,232,.35))}
+@media (max-width:680px){.topbar-inner{justify-content:center}.topbar-links a{padding:0 8px;font-size:.64rem}.hero-globe{left:-22%;top:2%;opacity:.16}}
