@@ -1328,3 +1328,9 @@ img,video{max-width:100%}
 .why .why-panel .why-quote{color:#FFFFFF}
 .why .why-panel .why-note{color:#DCE6F5}
 .why .why-panel .why-brand{color:#FFFFFF}
+
+/* Promoción de lanzamiento (2026-12-02) */
+.promo-card{margin-top:34px;padding:30px 32px;background:#FFF7F5;border:1px solid #F3D9D2;border-left:5px solid #C8102E;border-radius:16px;text-align:left}
+.promo-label{color:#C8102E;font-weight:800;font-size:.78rem;letter-spacing:.14em}
+.promo-card h3{margin:10px 0 8px;font-size:1.35rem;color:#0B1F3A}
+.promo-card p{color:#33415C;line-height:1.6;max-width:760px;margin:0 0 18px}
