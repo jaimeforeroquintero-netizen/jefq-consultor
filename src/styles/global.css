@@ -1223,3 +1223,8 @@ img,video{max-width:100%}
 .hero-canvas{z-index:1}
 .hero-grid{z-index:2}
 @media (max-width:680px){.hero-world{opacity:.24}.hero::after{background:linear-gradient(180deg,rgba(8,24,49,.82),rgba(8,24,49,.58))}}
+
+/* Mapa más visible tras el titular, tarjeta JEFQ intacta (2026-12-02) */
+.hero-world{opacity:.46}
+.hero::after{background:linear-gradient(90deg,rgba(8,24,49,.62) 0%,rgba(8,24,49,.30) 45%,rgba(8,24,49,.22) 70%,rgba(8,24,49,.48) 100%)}
+@media (max-width:680px){.hero-world{opacity:.30}}
