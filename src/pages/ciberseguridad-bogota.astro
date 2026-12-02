@@ -2,6 +2,17 @@
 import Layout from "../layouts/Layout.astro";
 import ProcessDiagram from "../components/ProcessDiagram.astro"; // R2: método canónico, no duplicado a mano
 import { precioDe, formatearCOP } from "../data/precios";
+// FAQPage: refleja exactamente las preguntas visibles de esta página.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Atienden solo en Bogotá?", "acceptedAnswer": { "@type": "Answer", "text": "No. Bogotá es donde está la mayor parte de la operación, pero la atención remota cubre toda Colombia. El método, los entregables y los precios son los mismos." } },
+    { "@type": "Question", "name": "¿El trabajo es remoto o presencial?", "acceptedAnswer": { "@type": "Answer", "text": "La mayor parte es remota: diagnóstico, revisión de configuraciones, informes y acompañamiento. Cuando el alcance lo requiere, se coordina atención presencial en Bogotá." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta un diagnóstico en Bogotá?", "acceptedAnswer": { "@type": "Answer", "text": `El Diagnóstico Esencial empieza en ${formatearCOP(precioDe("esencial"))}. El valor final depende del alcance, los activos y la complejidad, y se confirma en la propuesta antes de empezar. Los planes y precios están publicados en la página principal.` } },
+    { "@type": "Question", "name": "¿Qué recibe la gerencia?", "acceptedAnswer": { "@type": "Answer", "text": "Un informe ejecutivo que explica dónde está expuesta la empresa, qué corregir primero y qué cuesta no hacerlo, además del detalle técnico para quien aplica las correcciones." } }
+  ]
+};
 ---
 <Layout title="Ciberseguridad para empresas en Bogotá | JEFQ Consultor" description="Diagnóstico de seguridad, hardening y pruebas autorizadas para empresas en Bogotá, con informes que su gerencia sí entiende. Atención directa de Jaime Forero.">
   <section class="landing-hero">
@@ -141,4 +152,5 @@ import { precioDe, formatearCOP } from "../data/precios";
       </div>
     </div>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Layout>
