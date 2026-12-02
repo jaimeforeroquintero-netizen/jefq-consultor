@@ -1,0 +1,30 @@
+---
+import { PRECIOS, precioDe, formatearCOP } from "../data/precios";
+const planes = PRECIOS.filter((p) => p.producto);
+---
+<div class="planes-tabla-wrap">
+  <table class="planes-tabla">
+    <thead>
+      <tr><th scope="col">Plan</th><th scope="col">Precio desde (pesos colombianos)</th><th scope="col">Qué incluye</th></tr>
+    </thead>
+    <tbody>
+      {planes.map((p) => (
+        <tr>
+          <th scope="row">{p.nombre}</th>
+          <td>{formatearCOP(precioDe(p.id))}</td>
+          <td>{p.incluye.join(", ")}.</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="planes-nota">Precios en pesos colombianos. El valor final depende del alcance, los activos y la complejidad, y se confirma en la propuesta antes de empezar.</p>
+</div>
+<style>
+  .planes-tabla-wrap{overflow-x:auto;margin-top:28px}
+  .planes-tabla{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E3E9F2;border-radius:12px;overflow:hidden}
+  .planes-tabla th,.planes-tabla td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #EEF1F5;font-size:.98rem;line-height:1.5}
+  .planes-tabla thead th{background:#0B1F3A;color:#fff;font-size:.85rem;letter-spacing:.04em}
+  .planes-tabla tbody th{color:#0B1F3A;font-weight:700;white-space:nowrap}
+  .planes-tabla td{color:#33415C}
+  .planes-nota{margin-top:14px;color:#565D66;font-size:.92rem}
+</style>

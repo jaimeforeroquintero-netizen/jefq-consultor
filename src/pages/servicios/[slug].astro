@@ -5,6 +5,7 @@ import InformeMuestra from "../../components/InformeMuestra.astro";
 import RemediationTimeline from "../../components/RemediationTimeline.astro";
 import { services, serviceBySlug } from "../../data/services";
 import { PRECIOS, precioDe, formatearCOP } from "../../data/precios";
+import PlanesComparativa from "../../components/PlanesComparativa.astro";
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -16,6 +17,11 @@ const related = service.related.map((slug: string) => serviceBySlug[slug]).filte
    (precios.ts). Sin precioId no hay ancla: no se inventa ningún precio. */
 const precio = service.precioId ? PRECIOS.find((p) => p.id === service.precioId) : undefined;
 const etiquetaPrecio = precio ? `Desde ${formatearCOP(precioDe(precio.id))}${precio.unidad === "hora" ? "/hora" : ""}` : null;
+const faqSchema = service.faq ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": service.faq.map((item: { question: string; answer: string }) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } }))
+} : null;
 const waMessage = `Hola Jaime, quiero solicitar información sobre ${service.title}.`;
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -94,6 +100,15 @@ const breadcrumbSchema = {
   )}
 
   {service.slug === "diagnostico-seguridad" && (
+  <section class="section" id="precios-diagnostico">
+    <div class="container">
+      <header class="section-header"><span>PRECIOS DEL DIAGNÓSTICO</span><h2>Planes en pesos colombianos: alcance y entregables</h2><p>Los tres niveles publicados para el diagnóstico de seguridad de su empresa, con lo que incluye cada uno.</p></header>
+      <PlanesComparativa />
+    </div>
+  </section>
+  )}
+
+  {service.slug === "diagnostico-seguridad" && (
   <section class="section" id="muestra-informe">
     <div class="container">
       <header class="section-header"><span>MUESTRA DEL ENTREGABLE</span><h2>Qué recibe por su inversión</h2><p>Un fragmento real del informe demostrativo: la portada y la tabla de hallazgos con prioridades. El informe completo desarrolla cada hallazgo con impacto, evidencia y acciones.</p></header>
@@ -114,6 +129,7 @@ const breadcrumbSchema = {
     </div>
   </section>
 
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   {service.faq && (
   <section class="section">
     <div class="container landing-faq-wrap">
