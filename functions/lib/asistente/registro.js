@@ -228,7 +228,7 @@ function esPreguntaDeCondicion(norm) {
 }
 
 export function excluyeInstalacion(c) {
-  return /\bsin (?:la )?instalacion\b/.test(c) || /\bsin incluir(?: la)? instalacion\b/.test(c) || /\bsin instalar(?:lo|la|los|las)?\b/.test(c) || /\bsin (?:contar|considerar) (?:la )?instalacion\b/.test(c) || /\bsin (?:(?:incluir|contar|considerar) )?(?:(?:el|los) )?(?:costo|costos|coste|costes|gasto|gastos|valor|valores) de instalacion\b/.test(c) || /\bexcluyendo (?:la )?instalacion\b/.test(c) || /\bsin instalacion incluida\b/.test(c);
+  return /\bsin (?:la )?instalacion\b/.test(c) || /\bsin incluir(?: la)? instalacion\b/.test(c) || /\bsin instalar(?:lo|la|los|las)?\b/.test(c) || /\bsin (?:contar|considerar) (?:la )?instalacion\b/.test(c) || /\bsin (?:(?:incluir|contar|considerar) )?(?:(?:el|los) )?(?:costo|costos|coste|costes|gasto|gastos|valor|valores) de instalacion\b/.test(c) || /\bexcluyendo (?:la )?instalacion\b/.test(c) || /\bsin instalacion incluida\b/.test(c) || /\b(?:sin|excluyendo)(?: (?:incluir|incluyendo|contar(?: con)?|considerar|tener en cuenta))?(?: (?:el|los|la|las))?(?: (?:costo|costos|coste|costes|gasto|gastos|valor|valores|precio|precios))?(?: de(?: la)?)? instalacion\b/.test(c) || /\binstalacion aparte\b/.test(c);
 }
 
 function segmentarConsulta(mensaje) {

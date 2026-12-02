@@ -78,6 +78,12 @@ prueba('complemento con la instalación adjunta magnitud instalada', seleccionar
 prueba('complemento instalación incluida adjunta magnitud instalada', seleccionarAfirmacion('¿Qué servicio es más barato, instalación incluida?', registro, { permitirComparacionMixta: true }).motivo === 'sin-precio');
 prueba('pregunta independiente de instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato y cuál incluye instalación?', registro, { permitirComparacionMixta: true }).ok === true);
 prueba('exclusión de instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin contar el costo de instalación?', registro).ok === true);
+prueba('exclusión sin el costo de la instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin el costo de la instalación?', registro).ok === true);
+prueba('exclusión sin contar el costo de la instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin contar el costo de la instalación?', registro).ok === true);
+prueba('exclusión excluyendo el costo de instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, excluyendo el costo de instalación?', registro).ok === true);
+prueba('exclusión sin tener en cuenta la instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin tener en cuenta la instalación?', registro).ok === true);
+prueba('exclusión sin contar con la instalación conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, sin contar con la instalación?', registro).ok === true);
+prueba('exclusión instalación aparte conserva comparación base', seleccionarAfirmacion('¿Qué servicio es más barato, instalación aparte?', registro).ok === true);
 prueba('pregunta elíptica de instalación no se fusiona con la comparación', seleccionarAfirmacion('¿Qué servicio es más barato? ¿Instalación incluida?', registro, { permitirComparacionMixta: true }).ok === true);
 prueba('pregunta elíptica con instalación no se fusiona con la comparación', seleccionarAfirmacion('¿Qué servicio es más barato? ¿Con instalación?', registro, { permitirComparacionMixta: true }).ok === true);
 prueba('promoción afirmada tras negación parcial bloquea', seleccionarAfirmacion('¿Cuánto cuesta el Hardening sin descuento pero con promoción?', registro).motivo === 'condicion-no-verificada');
