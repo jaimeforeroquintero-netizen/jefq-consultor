@@ -1,7 +1,7 @@
 # JEFQ Consultor
 
 > NOTA DE MANTENIMIENTO: los precios de este archivo se sincronizan a mano desde src/data/precios.ts; verificar con node scripts/verificar-precios.mjs.
-> JEFQ Consultor es una consultoría de ciberseguridad para PYMES en Colombia, liderada por Jaime Forero.
+> JEFQ Consultor es una consultoría de ciberseguridad para PYMES, empresas pequeñas y negocios unipersonales en Colombia, liderada por Jaime Forero.
 > Ofrece diagnóstico de seguridad, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
 > Atiende en Bogotá y toda Colombia, con atención remota. Todas las pruebas se hacen únicamente con autorización escrita.
 > Búsqueda para agentes: https://jefq-consultor.pages.dev/.well-known/search
@@ -9,9 +9,9 @@
 ## Páginas clave
 
 - [Inicio](https://jefq-consultor.pages.dev/): qué es JEFQ Consultor, servicios, metodología, planes con precios en COP y promoción de lanzamiento.
-- [Valoración en línea](https://jefq-consultor.pages.dev/valoracion): valoración inicial orientativa para saber qué servicio se ajusta a su organización, sin compromiso.
+- [Valoración en línea](https://jefq-consultor.pages.dev/valoracion): valoración inicial orientativa para saber qué servicio se ajusta a su empresa o negocio, sin compromiso.
 - [Servicios](https://jefq-consultor.pages.dev/servicios): diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
-- [Diagnóstico de seguridad](https://jefq-consultor.pages.dev/servicios/diagnostico-seguridad): diagnóstico de ciberseguridad para PYMES en Bogotá y Colombia, con revisión priorizada, informe ejecutivo y plan de mejora.
+- [Diagnóstico de seguridad](https://jefq-consultor.pages.dev/servicios/diagnostico-seguridad): diagnóstico de ciberseguridad para PYMES y negocios unipersonales en Bogotá y Colombia, con revisión priorizada, informe ejecutivo y plan de mejora.
 - [Herramientas probadas](https://jefq-consultor.pages.dev/herramientas-probadas): veredictos en lenguaje claro sobre herramientas de seguridad e IA, incluida Trivy.
 - [Quién soy](https://jefq-consultor.pages.dev/quien-soy): Jaime Forero, consultor en ciberseguridad para PYMES en Colombia: trayectoria y principios de trabajo.
 - [Preguntas frecuentes](https://jefq-consultor.pages.dev/preguntas-frecuentes): respuestas sobre alcance, autorización, entregables, precios y proceso.
@@ -31,10 +31,10 @@
 ## Preguntas frecuentes
 
 ### ¿Qué es JEFQ Consultor?
-Una consultoría de ciberseguridad para PYMES en Colombia. Diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
+Una consultoría de ciberseguridad para PYMES, empresas pequeñas y negocios unipersonales en Colombia. Diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
 
 ### ¿Para quién es el servicio?
-Para PYMES y organizaciones colombianas que necesitan saber dónde están expuestas y cómo corregirlo con prioridades claras.
+Para PYMES, empresas pequeñas y negocios unipersonales colombianos que necesitan saber dónde están expuestos y cómo corregirlo con prioridades claras.
 
 ### ¿Cuánto cuesta?
 Diagnóstico Esencial desde $400.425 COP, Evaluación PYME $912.475 COP, Seguridad Integral $1.833.975 COP, consultoría remota $123.975 COP por hora, Hardening $297.825 COP y Seguridad para IA desde $400.425 COP. La propuesta confirma el precio final.
