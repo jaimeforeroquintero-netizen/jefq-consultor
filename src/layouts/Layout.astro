@@ -91,6 +91,7 @@ const schema = {
   <meta name="twitter:image:alt" content="JEFQ Consultor — ciberseguridad para PYMES, empresas pequeñas y unipersonales en Colombia" />
   <meta name="twitter:image" content={new URL('/og-image.png', baseUrl).toString()} />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -129,8 +130,15 @@ const schema = {
     const b=document.querySelector('.menu-button'); const m=document.querySelector('.menu');
     b?.addEventListener('click',()=>{const o=m?.classList.toggle('menu-open');b.setAttribute('aria-expanded',String(Boolean(o)));});
     m?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('menu-open');b?.setAttribute('aria-expanded','false');}));
-    const nodes=document.querySelectorAll('[data-reveal]');
-    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.09});nodes.forEach(n=>io.observe(n));}else{nodes.forEach(n=>n.classList.add('visible'));}
+    const nodes=[...document.querySelectorAll('[data-reveal]')];
+    const reveal=n=>n.classList.add('visible');
+    const revealVisible=()=>nodes.forEach(n=>{const r=n.getBoundingClientRect();if(r.top<innerHeight*1.08&&r.bottom>-80)reveal(n);});
+    const revealHash=()=>{if(!location.hash)return;try{const t=document.querySelector(location.hash);if(!t)return;if(t.matches('[data-reveal]'))reveal(t);t.querySelectorAll('[data-reveal]').forEach(reveal);}catch{}};
+    revealHash();revealVisible();
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});nodes.forEach(n=>io.observe(n));}else{nodes.forEach(reveal);}
+    addEventListener('load',()=>{revealHash();revealVisible();},{once:true});
+    addEventListener('hashchange',()=>{revealHash();revealVisible();});
+    setTimeout(()=>nodes.forEach(reveal),1800);
   </script>
 <!-- JEFQ-AUTORIDAD-REAL-V1 -->
 <script defer src="/jefq-events.js"></script>

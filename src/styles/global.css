@@ -996,7 +996,7 @@ footer{background:#081831;color:#C9D6E8}
 .service-grid .service-card:nth-child(6){transition-delay:.4s}
 .service-grid .service-card:nth-child(7){transition-delay:.48s}
 .section-head h2{transition:color 1s ease}
-.section-head:not(.visible) h2{color:#8FA3B8}
+.section-head h2{color:inherit}
 .carrusel{position:relative}
 .carrusel-pista{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 14px}
 .carrusel-pista::-webkit-scrollbar{display:none}
