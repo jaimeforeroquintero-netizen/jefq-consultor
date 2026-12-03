@@ -32,7 +32,7 @@ export const services: ServicePage[] = [
     deliverables: ["Informe ejecutivo", "Hallazgos priorizados", "Recomendaciones aplicables", "Hoja de ruta inicial"],
     process: [{title:"Descubrimiento",text:"Definimos objetivos, activos y restricciones."},{title:"Evaluación",text:"Revisamos los controles acordados."},{title:"Análisis",text:"Priorizamos por riesgo, impacto y esfuerzo."},{title:"Entrega",text:"Presentamos resultados y próximos pasos."}],
     related: ["hardening", "informes-tecnicos", "acompanamiento-remediacion"],
-    audience: ["PYMES que necesitan conocer su nivel actual de seguridad", "Empresas antes de ampliar su operación digital", "PYMES sin responsable interno de seguridad", "Empresas que necesitan priorizar inversiones y ordenar sus controles"],
+    audience: ["PYMES que necesitan conocer su nivel actual de seguridad", "Negocios unipersonales y emprendimientos de servicios que dependen de su correo, su nube y sus equipos", "Empresas antes de ampliar su operación digital", "PYMES sin responsable interno de seguridad", "Empresas que necesitan priorizar inversiones y ordenar sus controles"],
     faq: [
       { question: "¿Puede hacerse de forma remota?", answer: "Sí, cuando el alcance y los accesos autorizados lo permitan." },
       { question: "¿Incluye correcciones?", answer: "La propuesta define si incluye acompañamiento o implementación de mejoras." },
