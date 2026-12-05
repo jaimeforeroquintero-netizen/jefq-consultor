@@ -96,4 +96,32 @@ export const herramientasProbadas: HerramientaProbada[] = [
       "Trivy es una de las revisiones más útiles y baratas que una empresa puede exigir antes de publicar su página o su sistema: encuentra rápido las fallas conocidas y las claves expuestas que más daño hacen. No es una garantía de seguridad ni reemplaza la revisión de una persona: solo cubre lo ya conocido y hay que instalarlo con cuidado, desde su fuente oficial. En JEFQ lo vemos como un paso básico y obligatorio en cada publicación, acompañado siempre de criterio humano para decidir qué aviso importa de verdad.",
     fuente: { texto: "Repositorio oficial: github.com/aquasecurity/trivy", url: "https://github.com/aquasecurity/trivy" },
   },
+  {
+    slug: "trufflehog",
+    nombre: "TruffleHog",
+    fecha: "Diciembre 2026",
+    categoria: "Detección de claves y contraseñas filtradas",
+    queEs:
+      "TruffleHog es una herramienta gratuita y de código abierto, de la empresa Truffle Security, que busca claves y contraseñas que quedaron olvidadas en el código de su empresa. Revisa el código, su historial de cambios y varios servicios en la nube, reconoce más de 800 tipos de claves y comprueba si cada clave encontrada todavía funciona. Es como buscar las llaves de la oficina que alguien dejó pegadas en un papel a la vista de todos, antes de que un delincuente las use.",
+    paraQuien: [
+      "Empresas que tienen página web, tienda en línea o sistema hecho por un programador o una agencia",
+      "Equipos de TI y de desarrollo que quieren revisar el código antes de publicarlo y frenar las claves antes de que salgan",
+      "Dueños de pyme sin equipo técnico: no es para operarla usted mismo, es para exigirle a quien le hizo su página o su sistema que demuestre que no dejó claves filtradas",
+    ],
+    loBueno: [
+      "No se queda en la sospecha: prueba cada clave contra su servicio y separa las que siguen vivas de las que ya no sirven",
+      "Reconoce más de 800 tipos de claves, como las de servicios en la nube, pagos y bases de datos",
+      "Revisa el código y su historial de cambios, archivos y varios servicios en la nube, no solo la última versión",
+      "Se puede dejar como alarma automática antes de guardar el código, para frenar una clave antes de que salga de la computadora del programador",
+    ],
+    limitaciones: [
+      "La opera un técnico por línea de comandos; no es una herramienta para el dueño de negocio sin equipo de TI",
+      "Encontrar la clave no la arregla: TruffleHog avisa, pero la clave filtrada hay que anularla y crear una nueva, y eso lo hace una persona",
+      "Solo ve los lugares que se le pide revisar: un resultado limpio no garantiza que no haya claves filtradas en otra parte",
+      "Su verificación prueba la clave contra el servicio real, así que solo debe usarse sobre sistemas propios o con autorización explícita y por escrito",
+    ],
+    veredicto:
+      "Una clave filtrada es una llave copiada: quien la encuentra puede entrar sin forzar nada. TruffleHog es una forma seria y barata de saber si su empresa dejó alguna llave tirada en el código y, lo más importante, si esa llave todavía abre. No arregla el problema ni garantiza que no existan otras filtraciones: anular la clave y cerrar el hueco sigue siendo trabajo humano. En JEFQ lo vemos como una revisión básica que todo proveedor de su página o sistema debería poder mostrar.",
+    fuente: { texto: "Repositorio oficial: github.com/trufflesecurity/trufflehog", url: "https://github.com/trufflesecurity/trufflehog" },
+  },
 ];
