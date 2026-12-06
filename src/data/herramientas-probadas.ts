@@ -124,4 +124,32 @@ export const herramientasProbadas: HerramientaProbada[] = [
       "Una clave filtrada es una llave copiada: quien la encuentra puede entrar sin forzar nada. TruffleHog es una forma seria y barata de saber si su empresa dejó alguna llave tirada en el código y, lo más importante, si esa llave todavía abre. No arregla el problema ni garantiza que no existan otras filtraciones: anular la clave y cerrar el hueco sigue siendo trabajo humano. En JEFQ lo vemos como una revisión básica que todo proveedor de su página o sistema debería poder mostrar.",
     fuente: { texto: "Repositorio oficial: github.com/trufflesecurity/trufflehog", url: "https://github.com/trufflesecurity/trufflehog" },
   },
+  {
+    slug: "zap",
+    nombre: "ZAP",
+    fecha: "Diciembre 2026",
+    categoria: "Seguridad de aplicaciones web (escáner dinámico)",
+    queEs:
+      "ZAP (Zed Attack Proxy) es una herramienta gratuita y de código abierto, de Checkmarx, que revisa una página web, una tienda en línea o un sistema web ya funcionando. Recorre las páginas, observa las respuestas del sitio y, cuando tiene autorización, prueba ataques conocidos para encontrar fallas antes de que las aproveche un delincuente. Es como hacerle una revisión externa a la vitrina y a las puertas de su negocio en internet, no solo leer el plano de construcción.",
+    paraQuien: [
+      "Empresas con página web, tienda en línea o sistema web que reciben datos de clientes",
+      "Equipos de TI y de desarrollo que quieren revisar el sitio antes de publicar cambios",
+      "Dueños de pyme sin equipo técnico: no es para operarla usted mismo, es para exigirle a quien le hizo su página o su sistema que demuestre que pasó una revisión externa",
+    ],
+    loBueno: [
+      "Gratis y de código abierto (licencia Apache 2.0): cualquiera puede revisar lo que hace por dentro",
+      "Prueba la aplicación en funcionamiento, desde fuera, como la vería un visitante o un atacante",
+      "Puede automatizarse con un plan repetible para revisar el sitio en cada publicación importante",
+      "Entrega alertas y reportes que sirven para corregir las fallas encontradas",
+    ],
+    limitaciones: [
+      "La opera un técnico; no es una herramienta para el dueño de negocio sin equipo de TI",
+      "Su escaneo activo simula ataques reales: solo debe usarse sobre sistemas propios o con autorización explícita y por escrito, preferiblemente en un ambiente de pruebas",
+      "No lo encuentra todo: las zonas con inicio de sesión o flujos especiales pueden requerir configuración y revisión manual",
+      "Avisa de posibles fallas, pero no las corrige; cada alerta debe revisarla una persona antes de actuar",
+    ],
+    veredicto:
+      "ZAP es una revisión externa útil y barata para saber si la página o la tienda de su empresa muestra fallas visibles desde internet. No es una garantía de seguridad ni reemplaza una prueba profesional: su valor está en encontrar temprano lo evidente y obligar a corregirlo con criterio humano. En JEFQ lo vemos como una revisión básica que todo proveedor de su sitio debería poder mostrar antes de publicar cambios importantes.",
+    fuente: { texto: "Repositorio oficial: github.com/zaproxy/zaproxy", url: "https://github.com/zaproxy/zaproxy" },
+  },
 ];
