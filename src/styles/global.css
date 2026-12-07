@@ -1127,7 +1127,7 @@ body{color:#1D2A44}
 .visual-steps p{margin:5px 0 0;color:#C9D6E8;font-size:.76rem;line-height:1.35}
 .visual-result{margin-top:16px;padding:20px;background:#FFFFFF;border-radius:14px;color:#0B1F3A}
 .visual-result span{color:#C8102E;font-size:.72rem;font-weight:800;letter-spacing:.12em}
-.visual-result h3{margin:7px 0 10px;font-size:1.25rem;color:#0B1F3A}
+.visual-result h2{margin:7px 0 10px;font-size:1.25rem;color:#0B1F3A}
 .visual-result ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px}
 .visual-result li{color:#33415C;font-size:.9rem}
 .visual-result li:before{content:"✓";margin-right:8px;color:#C8102E;font-weight:900}
@@ -1344,3 +1344,19 @@ img,video{max-width:100%}
 .promo-label{color:#C8102E;font-weight:800;font-size:.78rem;letter-spacing:.14em}
 .promo-card h3{margin:10px 0 8px;font-size:1.35rem;color:#0B1F3A}
 .promo-card p{color:#33415C;line-height:1.6;max-width:760px;margin:0 0 18px}
+
+/* Corrección contraste pie 2026-12-07 (Lighthouse: color-contrast).
+   El rediseño 2026-11-27 pone --muted:#42506A, --gold:#C8102E y
+   --text:#0B1F3A para fondo claro, pero el pie sigue oscuro (#05070A):
+   texto 2.48, h2 3.42 y strong 1.22, todos bajo el 4.5 exigido.
+   Las reglas agrupadas 789/790/792 vuelven a imponer var(--muted) a los
+   enlaces de confianza, autoridad y al pie inferior, y var(--bone) al
+   hover; se fijan aquí los colores claros del tema oscuro original:
+   texto #C9C2B4 = 11.39, h2 #D8A24A = 8.82, strong/hover #F3EDE2 = 17.31. */
+.footer-grid a:not(.brand), .footer-grid p{color:#C9C2B4}
+.footer-grid h2{color:#D8A24A}
+.footer-trust-access span{color:#C9C2B4}
+.footer-trust-access strong{color:#F3EDE2}
+.footer-trust-access nav a, .footer .authority-links a{color:#C9C2B4}
+.footer-bottom{color:#C9C2B4}
+.footer-grid a:hover, .footer-trust-access nav a:hover, .footer .authority-links a:hover{color:#F3EDE2}
