@@ -868,6 +868,16 @@ input:focus,select:focus,textarea:focus,.contact-form input:focus,.contact-form 
 .fb-btn,.g-cta-fake,.ja-badge{background:var(--gold);color:var(--on-gold);border-radius:999px;padding:6px 12px;font-weight:800}
 .fb-field,.g-search,.g-compose,.xp-path{border:1px solid rgba(23,19,14,.25);border-radius:10px;padding:10px;color:var(--paper-ink)}
 .g-avatar,.g-av,.xp-ic,.xp-lock{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--raised);color:var(--bone)}
+/* Sin estilos en línea (CSP estricta): estos colores y anchos vivían como atributos de estilo en el marcado */
+.g-av.av-red{background:#c0392b}
+.g-av.av-blue{background:#2e6da4}
+.g-av.av-green{background:#6a7f3f}
+.xp-lock.is-encrypting{color:#b3261e}
+.demo-risk-bar i.risk-init-25{width:25%}
+.demo-risk-bar i.risk-init-30{width:30%}
+.container.notfound{text-align:center;max-width:640px}
+.hero-actions.center{justify-content:center}
+.mt-2rem{margin-top:2rem}
 .g-row,.xp-row{border-bottom:1px solid rgba(23,19,14,.14);padding:8px 0}
 .g-from,.g-subj,.ja-big,.fb-logo,.g-logo{color:var(--paper-ink);font-weight:800}
 .g-meta,.g-time,.g-hint,.fb-sub,.fb-url,.r-fine,.r-timer,.xp-fname,.xp-bar{color:var(--paper-muted)}

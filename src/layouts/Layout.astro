@@ -71,9 +71,7 @@ const schema = {
   <link rel="search" href={baseUrl + "/.well-known/search"} title="Search for Agents" />
   <meta name="ai-search" content={baseUrl + "/.well-known/search"} />
   <link rel="icon" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="JEFQ Consultor" />
@@ -177,7 +175,7 @@ const schema = {
   } catch (e) { /* PostHog jamás debe romper la página */ }
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "387bbd7642f3491582f483094d2535c1"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' integrity='sha384-DSBfgE0somecFTMgit0M4sNXN8O0JQ/LGM3DGGPVvgXIPZvW+H1zSYjc6O83LLBv' crossorigin='anonymous' data-cf-beacon='{"token": "387bbd7642f3491582f483094d2535c1"}'></script><!-- End Cloudflare Web Analytics -->
 
 <script>
 (function(){
