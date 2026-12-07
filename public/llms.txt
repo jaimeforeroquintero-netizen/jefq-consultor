@@ -12,7 +12,7 @@
 - [Valoración en línea](https://jefq-consultor.pages.dev/valoracion): valoración inicial orientativa para saber qué servicio se ajusta a su empresa o negocio, sin compromiso.
 - [Servicios](https://jefq-consultor.pages.dev/servicios): diagnóstico, pruebas autorizadas, hardening, informes, simulacros, acompañamiento y seguridad para IA.
 - [Diagnóstico de seguridad](https://jefq-consultor.pages.dev/servicios/diagnostico-seguridad): diagnóstico de ciberseguridad para PYMES y negocios unipersonales en Bogotá y Colombia, con revisión priorizada, informe ejecutivo y plan de mejora.
-- [Herramientas probadas](https://jefq-consultor.pages.dev/herramientas-probadas): veredictos en lenguaje claro sobre herramientas de seguridad e IA, incluidas Trivy y TruffleHog.
+- [Herramientas probadas](https://jefq-consultor.pages.dev/herramientas-probadas): veredictos en lenguaje claro sobre herramientas de seguridad e IA, incluidas Trivy, TruffleHog y ZAP.
 - [Quién soy](https://jefq-consultor.pages.dev/quien-soy): Jaime Forero, consultor en ciberseguridad para PYMES en Colombia: trayectoria y principios de trabajo.
 - [Preguntas frecuentes](https://jefq-consultor.pages.dev/preguntas-frecuentes): respuestas sobre alcance, autorización, entregables, precios y proceso.
 - [Blog](https://jefq-consultor.pages.dev/blog): artículos sobre ciberseguridad práctica para organizaciones colombianas.
