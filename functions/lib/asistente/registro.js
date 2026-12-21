@@ -8,12 +8,22 @@ export const RESPUESTA_CERRADA = 'No puedo verificar eso con la información pub
 export const RESPUESTA_SIN_VERIFICAR = 'No tengo información verificable en el sitio para responder eso. Puede escribir por WhatsApp con el botón del sitio para que Jaime lo revise.';
 export const RESPUESTA_PRECIO_DESACTIVADA = 'En este momento no puedo confirmar precios por este medio. Para cotizar, por favor comuníquese directamente con JEFQ Consultor por WhatsApp con el botón del sitio.';
 
+// Promoción de lanzamiento publicada en portada y confirmada por Jaime el
+// 2026-12-17. Se informa con sus términos exactos; nunca se calcula un
+// precio final con descuento (base «desde», alcance variable, IVA NO CONSTA).
+export const PROMOCION_LANZAMIENTO = {
+  id: 'promo-lanzamiento',
+  porcentaje: 50,
+  aplica_a: ['prod-diagnostico-esencial', 'prod-evaluacion-pyme', 'prod-seguridad-integral'],
+  terminos: '50% de descuento en el primer servicio contratado entre Diagnóstico Esencial, Evaluación PYME o Seguridad Integral, dentro de los 60 días siguientes al lanzamiento, para nuevas contrataciones, sujeto a alcance y disponibilidad',
+};
+
 export const REGISTRO_V210 = {
-  version: 4,
+  version: 5,
   fuente: 'src/data/precios.ts',
   fuente_hash: '52351df3d41fca8bf7e7158dd42cafadaf259cd0de367eb3e7f0ab6fbd6693b6',
   moneda: 'COP',
-  descuentos: [],
+  descuentos: [PROMOCION_LANZAMIENTO],
   acuerdos: 'ninguno',
   vigencia: 'vigente',
   entradas: [
@@ -84,7 +94,7 @@ export const REGISTRO_V210 = {
     {
       id: 'prod-evaluacion-pyme', tipo: 'producto', nombre: 'Evaluación PYME', servicio_asociado: 'svc-diagnostico', servicios: ['svc-diagnostico', 'svc-informes', 'svc-acompanamiento'],
       alias: ['Evaluación PYME', 'Plan PYME', 'PYME'],
-      precio: 912475, tipo_precio: 'fijo', unidad: 'servicio', moneda: 'COP',
+      precio: 912475, tipo_precio: 'desde', unidad: 'servicio', moneda: 'COP',
       descripcion: 'Diagnóstico ampliado con priorización y acompañamiento.',
       cobertura: ['Alcance autorizado', 'Hasta 10 equipos', 'Revisión de configuraciones', 'Informe técnico y ejecutivo', 'Plan de remediación', 'Acompañamiento'],
       exclusiones: [], vigencia: 'vigente',
@@ -92,7 +102,7 @@ export const REGISTRO_V210 = {
     {
       id: 'prod-seguridad-integral', tipo: 'producto', nombre: 'Seguridad Integral', servicio_asociado: 'svc-diagnostico', servicios: ['svc-diagnostico', 'svc-pruebas-autorizadas', 'svc-hardening', 'svc-informes', 'svc-acompanamiento'],
       alias: ['Seguridad Integral', 'Plan Integral', 'Integral'],
-      precio: 1833975, tipo_precio: 'fijo', unidad: 'servicio', moneda: 'COP',
+      precio: 1833975, tipo_precio: 'desde', unidad: 'servicio', moneda: 'COP',
       descripcion: 'Cobertura integral: diagnóstico, pruebas autorizadas, hardening e informes.',
       cobertura: ['Alcance personalizado', 'Evaluación autorizada', 'Hardening priorizado', 'Evidencias', 'Informe técnico y ejecutivo', 'Plan por etapas', 'Dos seguimientos'],
       exclusiones: [], vigencia: 'vigente',
@@ -100,14 +110,14 @@ export const REGISTRO_V210 = {
     {
       id: 'prod-consultoria-remota', tipo: 'producto', nombre: 'Consultoría remota', servicio_asociado: 'svc-acompanamiento', servicios: [], alcance: 'transversal',
       alias: ['Consultoría remota', 'Consultoría por hora', 'Consultoría'],
-      precio: 123975, tipo_precio: 'fijo', unidad: 'hora', moneda: 'COP',
+      precio: 123975, tipo_precio: 'desde', unidad: 'hora', moneda: 'COP',
       descripcion: 'Consultoría remota por hora.',
       cobertura: [], exclusiones: [], vigencia: 'vigente',
     },
     {
       id: 'prod-hardening', tipo: 'producto', nombre: 'Hardening', servicio_asociado: 'svc-hardening', servicios: ['svc-hardening'],
       alias: ['Hardening', 'Hardening de sistemas'],
-      precio: 297825, tipo_precio: 'fijo', unidad: 'servicio', moneda: 'COP',
+      precio: 297825, tipo_precio: 'desde', unidad: 'servicio', moneda: 'COP',
       descripcion: 'Hardening de sistemas.',
       cobertura: [], exclusiones: [], vigencia: 'vigente',
     },
@@ -134,7 +144,12 @@ export function validarRegistro(registro) {
   const motivos = [];
   if (!registro || typeof registro !== 'object') return { ok: false, motivos: ['registro-ausente'] };
   if (!Number.isInteger(registro.version) || registro.version < 1) motivos.push('version-invalida');
-  if (!Array.isArray(registro.descuentos) || registro.descuentos.length !== 0) motivos.push('descuentos-no-vacios');
+  const descuentosOk = Array.isArray(registro.descuentos) && registro.descuentos.length === 1
+    && registro.descuentos[0]?.id === PROMOCION_LANZAMIENTO.id
+    && registro.descuentos[0]?.porcentaje === PROMOCION_LANZAMIENTO.porcentaje
+    && JSON.stringify(registro.descuentos[0]?.aplica_a) === JSON.stringify(PROMOCION_LANZAMIENTO.aplica_a)
+    && registro.descuentos[0]?.terminos === PROMOCION_LANZAMIENTO.terminos;
+  if (!descuentosOk) motivos.push('descuentos-no-registrados');
   if (registro.acuerdos !== 'ninguno') motivos.push('acuerdos-no-ninguno');
   if (!Array.isArray(registro.entradas) || registro.entradas.length === 0) motivos.push('sin-entradas');
   const ids = new Set();
@@ -170,6 +185,7 @@ export function entradaPorId(registro, id) {
 export function validarAfirmacion(afirmacion, registro) {
   if (!afirmacion || typeof afirmacion !== 'object') return false;
   if (afirmacion.id_registro === 'registro') {
+    if (afirmacion.campo === 'promocion') return afirmacion.valor === PROMOCION_LANZAMIENTO.id;
     return afirmacion.campo === 'condiciones' && afirmacion.valor === 'ninguno';
   }
   const entrada = entradaPorId(registro, afirmacion.id_registro);
@@ -209,7 +225,7 @@ export function resolverEntidades(mensaje, registro) {
 
 function detectarCampo(norm) {
   const duracion = /\b(?:dura|duran|duracion|plazo|vigencia|cuanto tiempo)\b/.test(norm);
-  const cobertura = /\b(?:incluye|incluyen|cobertura|alcance|entregables|que trae|que recibo|que contiene|que incluye)\b/.test(norm);
+  const cobertura = /\b(?:incluye|incluyen|inclusiones|cobertura|alcance|entregables|que trae|que recibo|que contiene|que incluye)\b/.test(norm);
   const precioFuerte = /\b(?:cuesta|cuestan|precio|precios|valor|vale|valen|tarifa|tarifas|cobra|cobran|inversion)\b/.test(norm);
   const precioDebil = /\bcuanto\b/.test(norm);
   const campos = [];
@@ -224,7 +240,12 @@ function esPreguntaDeCondicion(norm) {
   const condicion = /\b(?:descuentos?|acuerdos?|promociones?|ofertas?|tarifas? especiales?|condiciones especiales?)\b/.test(norm);
   const existencia = /\b(?:hay|tienen|tiene|existen|existe|ofrecen|ofrece|manejan|aplican)\b/.test(norm)
     || norm.startsWith('que ') || /\bcuales\b/.test(norm);
-  return condicion && existencia;
+  // Pregunta directa por la promoción publicada, sin presuposición personal:
+  // «¿en qué consiste la promoción?», «¿cómo funciona el descuento de lanzamiento?»
+  const sobrePromocionPublicada = /\b(?:promocion|descuento|oferta)(?: de lanzamiento)?\b/.test(norm)
+    && /\b(?:consiste|funciona|aplica|incluye|terminos|condiciones|vigencia|hasta cuando)\b/.test(norm)
+    && !/\b(?:me ofrecieron|me dieron|tengo|acordado|pactado)\b/.test(norm);
+  return (condicion && existencia) || sobrePromocionPublicada;
 }
 
 export function excluyeInstalacion(c) {
@@ -289,7 +310,7 @@ export function esComparacionInformativa(norm) {
 export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMixta = false } = {}) {
   const norm = normalizarParaCoincidencia(mensaje);
   if (esPreguntaDeCondicion(norm)) {
-    const afirmacion = { id_registro: 'registro', tipo_hecho: 'condicion', campo: 'condiciones', valor: 'ninguno' };
+    const afirmacion = { id_registro: 'registro', tipo_hecho: 'condicion', campo: 'promocion', valor: PROMOCION_LANZAMIENTO.id };
     return { ok: true, afirmacion, motivo: 'condicion-legitima' };
   }
   const { campo, campos } = detectarCampo(norm);
@@ -389,7 +410,8 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
     const entrada = candidatas.find((e) => e.id === afirmaciones[0].id_registro);
     return { ok: true, afirmacion: afirmaciones[0], afirmaciones, entrada, motivo: 'comparacion-informativa' };
   }
-  if (!campo) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };
+  const precioYCobertura = campos.length === 2 && campos.includes('precio') && campos.includes('cobertura');
+  if (!campo && !precioYCobertura) return { ok: false, motivo: campos.length > 1 ? 'varios-campos' : 'sin-campo', campos };
   const { tramos } = resolverEntidades(mensaje, registro);
   if (tramos.length === 0) return { ok: false, motivo: 'sin-entidad', campo };
   if (tramos.length > 1) {
@@ -397,6 +419,18 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
   }
   const candidatos = tramos[0].entradas;
   let entrada = null;
+  if (precioYCobertura) {
+    const conPrecioYCobertura = candidatos.filter((e) => Number.isInteger(e.precio) && e.cobertura.length > 0);
+    if (conPrecioYCobertura.length === 1) entrada = conPrecioYCobertura[0];
+    else if (candidatos.some((e) => e.id === 'svc-diagnostico')) return { ok: false, motivo: 'diagnostico-ambiguo', campo: 'precio', campos };
+    else return { ok: false, motivo: 'sin-precio', campo: 'precio', campos, candidatos: candidatos.map((e) => e.nombre) };
+    const afirmaciones = [
+      { id_registro: entrada.id, tipo_hecho: 'precio', campo: 'precio', valor: entrada.precio },
+      { id_registro: entrada.id, tipo_hecho: 'cobertura', campo: 'cobertura', valor: [...entrada.cobertura] },
+    ];
+    if (!afirmaciones.every((a) => validarAfirmacion(a, registro))) return { ok: false, motivo: 'afirmacion-invalida', campos };
+    return { ok: true, afirmacion: afirmaciones[0], afirmaciones, entrada, motivo: 'precio-y-cobertura', campos };
+  }
   if (campo === 'precio') {
     const conPrecio = candidatos.filter((e) => Number.isInteger(e.precio));
     if (conPrecio.length === 1) entrada = conPrecio[0];
@@ -421,6 +455,9 @@ export function seleccionarAfirmacion(mensaje, registro, { permitirComparacionMi
 }
 
 export function renderizarAfirmacion(afirmacion, registro) {
+  if (afirmacion.id_registro === 'registro' && afirmacion.campo === 'promocion') {
+    return `Sí hay una promoción de lanzamiento publicada: ${PROMOCION_LANZAMIENTO.terminos}. No calculo un precio final con descuento porque los precios publicados son «desde» y dependen del alcance; la elegibilidad se confirma en la valoración gratuita o por WhatsApp. Fuera de esa promoción no hay otros descuentos ni acuerdos registrados.`;
+  }
   if (afirmacion.id_registro === 'registro' && afirmacion.campo === 'condiciones') {
     return 'En el registro vigente no hay condiciones especiales publicadas.';
   }
