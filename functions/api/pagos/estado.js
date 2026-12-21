@@ -6,6 +6,7 @@ async function handler(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const reference = String(url.searchParams.get('reference') || '').slice(0, 80);
+  if (!/^JEFQ-[A-Z0-9]{6,40}$/.test(reference)) { return new Response(JSON.stringify({ error: 'Referencia inválida' }), { status: 400, headers: { "Content-Type": "application/json" } }); }
   if (!reference) {
     return new Response(JSON.stringify({ error: 'Falta reference' }), {
       status: 400, headers: { "Content-Type": "application/json" },
@@ -24,7 +25,7 @@ async function handler(context) {
   let r;
   try {
     r = await fetch(`${base}/v1/transactions?reference=${encodeURIComponent(reference)}`, {
-      headers: { Authorization: `Bearer ${privateKey}` },
+      headers: { Authorization: `Bearer ${privateKey}` }, signal: AbortSignal.timeout(8000),
     });
   } catch {
     return new Response(JSON.stringify({ error: 'No se pudo consultar el pago' }), {

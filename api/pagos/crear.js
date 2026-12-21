@@ -14,7 +14,8 @@ async function handler(req, res) {
     return res.status(405).json({ error: 'Método no permitido' });
   }
   const { producto } = req.body || {};
-  const item = CATALOGO[producto];
+  const item = (typeof producto === 'string' && Object.hasOwn(CATALOGO, producto)) ? CATALOGO[producto] : null;
+  if (item && !(Number.isSafeInteger(item.centavos) && item.centavos > 0)) { return res.status(400).json({ error: 'Producto inválido' }); }
   if (!item) {
     return res.status(400).json({ error: 'Producto inválido' });
   }
@@ -26,7 +27,7 @@ async function handler(req, res) {
   const reference =
     'JEFQ-' +
     Date.now().toString(36).toUpperCase() +
-    randomBytes(3).toString('hex').toUpperCase();
+    randomBytes(12).toString('hex').toUpperCase();
   const signature = createHash('sha256')
     .update(`${reference}${item.centavos}COP${integritySecret}`)
     .digest('hex');

@@ -55,7 +55,10 @@ async function handler(context) {
   }
   const ref = valorEn(data, 'transaction.reference');
   const estado = valorEn(data, 'transaction.status');
-  console.log(`[wompi] evento ${evt.event} ref=${ref} estado=${estado}`);
+  const logSeguro = (v) => String(v ?? '').replace(/[\r\n\t]/g, ' ').slice(0, 120);
+  const tms = Number(timestamp) < 1e12 ? Number(timestamp) * 1000 : Number(timestamp);
+  if (!Number.isFinite(tms) || Math.abs(Date.now() - tms) > 5 * 60_000) { return new Response(JSON.stringify({ ok: true, ignored: 'stale' }), { status: 200, headers: { "Content-Type": "application/json" } }); }
+  console.log(`[wompi] evento ${logSeguro(evt.event)} ref=${logSeguro(ref)} estado=${logSeguro(estado)}`);
   return new Response(JSON.stringify({ ok: true }), {
     status: 200, headers: { "Content-Type": "application/json" },
   });

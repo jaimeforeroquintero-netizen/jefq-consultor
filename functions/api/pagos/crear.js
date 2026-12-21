@@ -33,7 +33,8 @@ async function handler(context) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
   const { producto } = body;
-  const item = CATALOGO[producto];
+  const item = (typeof producto === 'string' && Object.hasOwn(CATALOGO, producto)) ? CATALOGO[producto] : null;
+  if (item && !(Number.isSafeInteger(item.centavos) && item.centavos > 0)) { return new Response(JSON.stringify({ error: 'Producto inválido' }), { status: 400, headers: { "Content-Type": "application/json" } }); }
   if (!item) {
     return new Response(JSON.stringify({ error: 'Producto inválido' }), {
       status: 400, headers: { "Content-Type": "application/json" },
@@ -49,7 +50,7 @@ async function handler(context) {
   const reference =
     'JEFQ-' +
     Date.now().toString(36).toUpperCase() +
-    randomHex(3);
+    randomHex(12);
   const signature = await sha256Hex(`${reference}${item.centavos}COP${integritySecret}`);
   return new Response(JSON.stringify({
     publicKey,

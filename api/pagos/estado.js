@@ -3,6 +3,7 @@
 import { withSentry } from '../_sentry.js';
 async function handler(req, res) {
   const reference = String((req.query || {}).reference || '').slice(0, 80);
+  if (!/^JEFQ-[A-Z0-9]{6,40}$/.test(reference)) { return res.status(400).json({ error: 'Referencia inválida' }); }
   if (!reference) {
     return res.status(400).json({ error: 'Falta reference' });
   }
@@ -17,7 +18,7 @@ async function handler(req, res) {
   let r;
   try {
     r = await fetch(`${base}/v1/transactions?reference=${encodeURIComponent(reference)}`, {
-      headers: { Authorization: `Bearer ${privateKey}` },
+      headers: { Authorization: `Bearer ${privateKey}` }, signal: AbortSignal.timeout(8000),
     });
   } catch {
     return res.status(502).json({ error: 'No se pudo consultar el pago' });
