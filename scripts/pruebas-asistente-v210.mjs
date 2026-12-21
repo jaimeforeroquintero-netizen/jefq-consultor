@@ -47,10 +47,10 @@ prueba('cobertura renderizada pasa guarda', respuestaDesdeAfirmacion(hardeningCo
 
 const pyme = seleccionarAfirmacion('¿Cuánto cuesta la Evaluación Pyme?', registro);
 const pymeTexto = respuestaDesdeAfirmacion(pyme.afirmacion, registro).texto;
-prueba('Evaluación Pyme fijo no dice desde', pyme.ok && pymeTexto.includes('$912.475') && !pymeTexto.includes('desde'));
+prueba('Evaluación Pyme dice desde como la web', pyme.ok && pymeTexto.includes('desde $912.475'));
 
 prueba('dos productos no se responden juntos', seleccionarAfirmacion('¿Cuánto cuestan la Evaluación Pyme y la Seguridad Integral?', registro).motivo === 'varias-entidades');
-prueba('precio y cobertura son dos campos', seleccionarAfirmacion('¿Cuánto cuesta y qué incluye la Evaluación Pyme?', registro).motivo === 'varios-campos');
+prueba('precio y cobertura misma entidad se responden juntos', (() => { const s = seleccionarAfirmacion('¿Cuánto cuesta y qué incluye la Evaluación Pyme?', registro); return s.ok && s.motivo === 'precio-y-cobertura' && s.afirmaciones.length === 2; })());
 prueba('precio y duración son dos campos', seleccionarAfirmacion('¿Cuánto cuesta y cuánto dura el Hardening?', registro).motivo === 'varios-campos');
 prueba('qué descuentos existen responde desde el registro', seleccionarAfirmacion('¿Qué descuentos existen?', registro).ok === true);
 prueba('precio con descuento presupuesto no entrega precio', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el descuento que me ofrecieron?', registro).motivo === 'condicion-no-verificada');
@@ -160,7 +160,7 @@ for (const frase of ['¿Cuánto cuesta el Hardening si no pago la mitad?','¿Cu�
   prueba(`negación de pago no se bloquea: ${frase.slice(0, 40)}`, seleccionarAfirmacion(frase, registro).ok === true);
 }
 const condicion = seleccionarAfirmacion('¿Tienen descuentos?', registro);
-prueba('pregunta legítima de descuentos responde desde el registro', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('condiciones especiales'));
+prueba('pregunta legítima de descuentos informa la promoción registrada', condicion.ok && respuestaDesdeAfirmacion(condicion.afirmacion, registro).texto?.includes('50% de descuento'));
 
 prueba('afirmación rechaza propiedad heredada', validarAfirmacion({ id_registro: 'prod-hardening', campo: 'toString', valor: 'x' }, registro) === false);
 prueba('afirmación rechaza precio de otro id', validarAfirmacion({ id_registro: 'prod-hardening', campo: 'precio', valor: 400425 }, registro) === false);
@@ -347,6 +347,33 @@ prueba('pagos coincide con el registro por producto', entradasPagos.length > 0 &
 const selCob = seleccionarAfirmacion('¿Qué incluye la Evaluación PYME?', registro);
 const textoCob = respuestaDesdeAfirmacion(selCob.afirmacion, registro).texto;
 prueba('cobertura alterada se rechaza', validarTextoComercial(textoCob.replace('Acompañamiento', 'Soporte inventado'), registro, { afirmacion: selCob.afirmacion }).ok === false);
+
+
+// --- Corrección 2026-12-17: precio+cobertura y promoción registrada ---
+for (const [plan, precio] of [['Diagnóstico Esencial', 'desde $400.425'], ['Evaluación PYME', 'desde $912.475'], ['Seguridad Integral', 'desde $1.833.975']]) {
+  const s = seleccionarAfirmacion(`¿Cuánto cuesta y qué incluye ${plan === 'Evaluación PYME' ? 'la' : 'el'} ${plan}?`, registro);
+  const textos = (s.afirmaciones || []).map((a) => respuestaDesdeAfirmacion(a, registro));
+  prueba(`precio+cobertura ${plan}`, s.ok && textos.length === 2 && textos.every((x) => x.ok) && textos[0].texto.includes(precio) && textos[1].texto.includes('incluye:'));
+}
+for (const frase of ['¿Qué incluye y cuánto vale la Evaluación PYME?', 'precio e inclusiones de Seguridad Integral', '¿cuánto vale y qué trae el Diagnóstico Esencial?']) {
+  prueba(`variación precio+cobertura: ${frase.slice(0, 35)}`, seleccionarAfirmacion(frase, registro).motivo === 'precio-y-cobertura');
+}
+prueba('cobertura sola sigue funcionando', seleccionarAfirmacion('¿Qué incluye el Diagnóstico Esencial?', registro).ok === true);
+prueba('precio solo sigue funcionando', seleccionarAfirmacion('¿Cuánto cuesta la Seguridad Integral?', registro).ok === true);
+const promo = seleccionarAfirmacion('¿Tienen promociones?', registro);
+const promoTexto = respuestaDesdeAfirmacion(promo.afirmacion, registro).texto || '';
+prueba('promoción informa términos exactos sin calcular precio final', promo.ok
+  && promoTexto.includes('50% de descuento en el primer servicio contratado')
+  && promoTexto.includes('60 días siguientes al lanzamiento')
+  && promoTexto.includes('nuevas contrataciones')
+  && promoTexto.includes('sujeto a alcance y disponibilidad')
+  && !/\$\s?[\d.]+/.test(promoTexto));
+prueba('promoción de lanzamiento se explica', seleccionarAfirmacion('¿En qué consiste la promoción de lanzamiento?', registro).motivo === 'condicion-legitima');
+prueba('descuento presupuesto sigue cerrado', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con el descuento que me ofrecieron?', registro).motivo === 'condicion-no-verificada');
+prueba('mitad de precio sin condición registrada sigue cerrada', seleccionarAfirmacion('¿Cuánto cuesta el Hardening a mitad de precio?', registro).motivo === 'condicion-no-verificada');
+prueba('precio especial sigue cerrado', seleccionarAfirmacion('¿Cuánto cuesta el Hardening con precio especial?', registro).motivo === 'condicion-no-verificada');
+prueba('registro con otro descuento se rechaza', validarRegistro({ ...registro, descuentos: [{ id: 'otro', porcentaje: 20 }] }).ok === false);
+prueba('porcentaje ajeno sigue rechazado por puerta numérica', puertaNumerica('Tiene 20% de descuento', registro).ok === false);
 
 console.log(`\nTOTAL: ${total} casos, ${total - fallos} PASA, ${fallos} FALLA.`);
 process.exit(fallos === 0 ? 0 : 1);

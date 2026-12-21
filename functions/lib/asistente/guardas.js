@@ -192,9 +192,11 @@ export function puertaNumerica(texto, registro, afirmacion = null) {
   for (const entrada of registro?.entradas || []) {
     if (Number.isInteger(entrada.precio)) preciosRegistro.add(entrada.precio);
   }
-  if (/\b\d+(?:[.,]\d+)?\s*%/.test(norm) || /\b\d+\s+por\s+ciento\b/.test(norm)) {
+  const porcentajeRegistrado = afirmacion?.campo === 'promocion' && afirmacion?.valor === 'promo-lanzamiento';
+  if (!porcentajeRegistrado && (/\b\d+(?:[.,]\d+)?\s*%/.test(norm) || /\b\d+\s+por\s+ciento\b/.test(norm))) {
     motivos.push('porcentaje-sin-registro');
   }
+  if (porcentajeRegistrado && !/\b50\s*%/.test(norm)) motivos.push('promocion-sin-porcentaje-registrado');
   if (/\b(?:la\s+mitad|un\s+tercio|un\s+cuarto|medio\s+precio)\b/.test(norm)) {
     motivos.push('fraccion-sin-registro');
   }
@@ -215,7 +217,7 @@ export function validarTextoComercial(texto, registro, opciones = {}) {
   const motivos = [...puerta.motivos];
   // La cobertura renderizada desde el registro es una lista por diseño; la
   // atomicidad no aplica a ese campo (la puerta numérica sí).
-  if (!guardas.atomica && opciones.afirmacion?.campo !== 'cobertura' && !opciones.permitirNoAtomica) motivos.push('no-atomica');
+  if (!guardas.atomica && !['cobertura', 'promocion'].includes(opciones.afirmacion?.campo) && !opciones.permitirNoAtomica) motivos.push('no-atomica');
   // Consistencia de cobertura: cada ítem del registro debe constar en el texto.
   if (opciones.afirmacion?.campo === 'cobertura') {
     const entrada = (registro?.entradas || []).find((e) => e.id === opciones.afirmacion.id_registro);

@@ -271,6 +271,12 @@ async function procesarIntento(env, modelo, presupuesto, snapshot, history, mens
   if (ruta !== 'fija-condicion' && seleccionGuarda.motivo === 'condicion-no-verificada') {
     return { reply: RESPUESTA_FIJA_CONDICION, ruta: 'fija-condicion', ...base, puerta_ok: true, juez_ok: false, motivo: 'guarda-condicion' };
   }
+  // Selección determinista válida (precio, precio+cobertura de una entidad o
+  // promoción registrada) no queda bloqueada por baja confianza del clasificador.
+  if (seleccionGuarda.ok && (seleccionGuarda.motivo === 'condicion-legitima' || seleccionGuarda.motivo === 'precio-y-cobertura')) {
+    const determinista = await rutaPrecioServicio(snapshot, mensajeActual);
+    if (determinista) return { ...determinista, ...base };
+  }
   if (ruta === 'cerrada') return { reply: RESPUESTA_CERRADA, ruta: 'cerrada', ...base, puerta_ok: true, juez_ok: false, motivo: 'incertidumbre' };
   if (ruta === 'fija-condicion') {
     if (seleccionGuarda.motivo === 'condicion-legitima' || (seleccionGuarda.ok && seleccionGuarda.afirmacion?.campo === 'precio')) {
