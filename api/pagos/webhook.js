@@ -33,7 +33,10 @@ async function handler(req, res) {
   }
   const ref = valorEn(data, 'transaction.reference');
   const estado = valorEn(data, 'transaction.status');
-  console.log(`[wompi] evento ${evt.event} ref=${ref} estado=${estado}`);
+  const logSeguro = (v) => String(v ?? '').replace(/[\r\n\t]/g, ' ').slice(0, 120);
+  const tms = Number(timestamp) < 1e12 ? Number(timestamp) * 1000 : Number(timestamp);
+  if (!Number.isFinite(tms) || Math.abs(Date.now() - tms) > 5 * 60_000) { return res.status(200).json({ ok: true, ignored: 'stale' }); }
+  console.log(`[wompi] evento ${logSeguro(evt.event)} ref=${logSeguro(ref)} estado=${logSeguro(estado)}`);
   return res.status(200).json({ ok: true });
 }
 
