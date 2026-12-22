@@ -12,7 +12,8 @@
  *  E. los espejos (chat prompts, catálogo Wompi) siguen con las cifras S1;
  *  F. llms.txt con los 3 planes y cero viejos.
  * Uso: node scripts/verificar-precios.mjs   (desde la raíz del repo)
- * Salida: exit 0 si todo pasa, 1 si algo falla.
+ * Salida: exit 0 solo si las 34 comprobaciones pasan; 1 si algo falla;
+ * 2 INCOMPLETO_NO_CONSTA si falta dist/ (D sin ejecutar, denominador 34).
  */
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -20,6 +21,8 @@ import { join } from "node:path";
 const ROOT = process.cwd();
 let failures = 0;
 let checks = 0;
+const ESPERADOS_TOTAL = 34; // denominador congelado A11+B4+C1+D12+E4+F2
+let incompleto = 0;
 function check(nombre, ok, detalle = "") {
   checks++;
   if (ok) console.log(`  PASS ${nombre}${detalle ? " — " + detalle : ""}`);
@@ -118,7 +121,8 @@ check("cero precios viejos en src/public/functions/api", viejosHallados.length =
 console.log("== D. Build (dist/) ==");
 const dist = join(ROOT, "dist");
 if (!existsSync(dist)) {
-  console.log("  AVISO dist/ no existe — ejecuta `npm run build` y repite este script");
+  incompleto = 12; // D entera sin ejecutar: SKIP no encoge el denominador
+  console.log("  INCOMPLETO_NO_CONSTA dist/ no existe — 12 comprobaciones D sin ejecutar");
 } else {
   const home = leer("dist/index.html");
   for (const n of [400425, 912475, 1833975, 123975, 297825]) {
@@ -152,7 +156,11 @@ const llms = leer("public/llms.txt");
 check("llms.txt con los 3 planes", [400425, 912475, 1833975].every((n) => llms.includes(fmt(n))));
 check("llms.txt sin precios viejos", !contieneViejo(llms));
 
-console.log(`\n${checks - failures}/${checks} comprobaciones PASS.`);
+console.log(`\n${checks - failures}/${ESPERADOS_TOTAL} comprobaciones PASS (${checks} ejecutadas, ${incompleto} sin ejecutar).`);
+if (incompleto || checks !== ESPERADOS_TOTAL) {
+  console.log("INCOMPLETO_NO_CONSTA — sin build verificado no hay PASS ni despliegue.");
+  process.exit(2);
+}
 if (failures) {
   console.log(`${failures} FALLOS — no desplegar hasta corregirlos.`);
   process.exit(1);
