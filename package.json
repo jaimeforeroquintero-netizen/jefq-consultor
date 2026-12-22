@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:asistente": "node scripts/pruebas-asistente-v210.mjs"
+    "test:asistente": "node scripts/pruebas-asistente-v210.mjs",
+    "test:pagos": "node scripts/pruebas-pagos-estado.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

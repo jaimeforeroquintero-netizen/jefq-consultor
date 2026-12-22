@@ -38,7 +38,11 @@ async function handler(context) {
     });
   }
   const data = await r.json().catch(() => ({}));
-  const tx = (data.data || [])[0];
+  // Solo transacciones de esta reference; si hubo varios intentos, el
+  // APPROVED manda sobre un DECLINED/PENDING anterior de la misma reference.
+  const propias = (data && Array.isArray(data.data) ? data.data : [])
+    .filter((t) => t && t.reference === reference);
+  const tx = propias.find((t) => t.status === 'APPROVED') || propias[0];
   if (!tx) {
     return new Response(JSON.stringify({ error: 'Pago no encontrado' }), {
       status: 404, headers: { "Content-Type": "application/json" },
