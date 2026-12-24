@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:asistente": "node scripts/pruebas-asistente-v210.mjs",
-    "test:pagos": "node scripts/pruebas-pagos-estado.mjs"
+    "test:pagos": "node scripts/pruebas-pagos-estado.mjs && node scripts/pruebas-pagos-webhook.mjs && node scripts/pruebas-pagos-contraejemplos.mjs && node scripts/pruebas-pagos-sqlite.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
