@@ -11,6 +11,8 @@ export type Precio = {
   id: string;
   /** Clave Wompi para el pago por botón; null = no se vende por botón. */
   producto: string | null;
+  /** Sale en JSON-LD sin botón de pago. */
+  enSchema?: boolean;
   /** Nombre canónico del plan o servicio. */
   nombre: string;
   /** Nombre en la oferta del JSON-LD (solo planes). */
@@ -93,6 +95,26 @@ export const PRECIOS: Precio[] = [
     descripcion: "Evaluación del uso de herramientas de IA.",
     incluye: [],
   },
+  {
+    id: "blindaje-cuentas",
+    producto: null,
+    enSchema: true,
+    nombre: "Blindaje de cuentas",
+    precioDesdeCOP: 279000,
+    unidad: "servicio",
+    descripcion: "Blindaje de cuentas para profesionales unipersonales: sesión remota de 90 minutos.",
+    incluye: ["Sesión remota de 90 minutos"],
+  },
+  {
+    id: "unipersonal-ia",
+    producto: null,
+    enSchema: true,
+    nombre: "Unipersonal+IA",
+    precioDesdeCOP: 549000,
+    unidad: "servicio",
+    descripcion: "Blindaje de cuentas más revisión de herramientas de IA y agentes para unipersonales.",
+    incluye: ["Blindaje de cuentas", "Revisión de herramientas de IA"],
+  },
 ];
 
 export function precioDe(id: string): number {
@@ -111,9 +133,9 @@ export function centavos(n: number): number {
   return n * 100;
 }
 
-/** Ofertas del JSON-LD (los 3 planes con botón de pago), en el formato actual. */
+/** Ofertas del JSON-LD (planes PYME con botón y unipersonales sin botón), en el formato actual. */
 export function offersJSONLD() {
-  return PRECIOS.filter((p) => p.producto).map((p) => ({
+  return PRECIOS.filter((p) => p.producto || p.enSchema).map((p) => ({
     "@type": "Offer",
     name: p.nombreOferta ?? p.nombre,
     price: String(precioDe(p.id)),
@@ -129,6 +151,8 @@ export function lineasParaChat(): string {
     `- ${f("esencial")}.`,
     `- ${f("pyme")} (el recomendado para PYMES).`,
     `- ${f("integral")}.`,
+    `- ${f("blindaje-cuentas")} (unipersonal; la promoción de planes PYME no aplica).`,
+    `- ${f("unipersonal-ia")} (unipersonal; la promoción de planes PYME no aplica).`,
     `- Servicios puntuales: consultoría remota desde ${formatearCOP(precioDe("consultoria-hora"))}/hora; hardening de sistemas desde ${formatearCOP(precioDe("hardening"))}.`,
   ].join("\n");
 }

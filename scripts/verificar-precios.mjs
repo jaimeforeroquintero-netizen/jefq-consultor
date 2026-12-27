@@ -21,7 +21,7 @@ import { join } from "node:path";
 const ROOT = process.cwd();
 let failures = 0;
 let checks = 0;
-const ESPERADOS_TOTAL = 34; // denominador congelado A11+B4+C1+D12+E4+F2
+const ESPERADOS_TOTAL = 43; // A15+B5+C1+D14+E4+F4
 let incompleto = 0;
 function check(nombre, ok, detalle = "") {
   checks++;
@@ -60,6 +60,8 @@ const ESPERADOS = {
   "consultoria-hora": 123975,
   hardening: 297825,
   "evaluacion-ia": 400425,
+  "blindaje-cuentas": 279000,
+  "unipersonal-ia": 549000,
 };
 const VIEJOS = [390000, 890000, 1790000, 120000, 290000];
 const fmt = (n) => "$" + n.toLocaleString("es-CO");
@@ -69,7 +71,7 @@ for (const [id, n] of Object.entries(ESPERADOS)) {
   check(`precioDe("${id}") = ${n}`, resolver(id) === n);
 }
 // Cada cifra literal aparece una sola vez como precioDesdeCOP (salvo la derivada).
-for (const n of [400425, 912475, 1833975, 123975, 297825]) {
+for (const n of [400425, 912475, 1833975, 123975, 297825, 279000, 549000]) {
   const veces = (fuente.match(new RegExp(`precioDesdeCOP:\\s*${n}`, "g")) || []).length;
   check(`cifra ${n} una sola vez en la fuente`, veces === 1, `${veces}x`);
 }
@@ -90,6 +92,7 @@ for (const rel of [
   "src/layouts/Layout.astro",
   "src/pages/seguridad-inteligencia-artificial.astro",
   "src/pages/ciberseguridad-bogota.astro",
+  "src/pages/unipersonales.astro",
 ]) {
   const t = leer(rel);
   const quedan = Object.values(ESPERADOS).filter((n) => contienePrecio(t, n));
@@ -121,8 +124,8 @@ check("cero precios viejos en src/public/functions/api", viejosHallados.length =
 console.log("== D. Build (dist/) ==");
 const dist = join(ROOT, "dist");
 if (!existsSync(dist)) {
-  incompleto = 12; // D entera sin ejecutar: SKIP no encoge el denominador
-  console.log("  INCOMPLETO_NO_CONSTA dist/ no existe — 12 comprobaciones D sin ejecutar");
+  incompleto = 14; // D entera sin ejecutar: SKIP no encoge el denominador
+  console.log("  INCOMPLETO_NO_CONSTA dist/ no existe — 14 comprobaciones D sin ejecutar");
 } else {
   const home = leer("dist/index.html");
   for (const n of [400425, 912475, 1833975, 123975, 297825]) {
@@ -132,6 +135,8 @@ if (!existsSync(dist)) {
   check('home JSON-LD "400425"', home.includes('"price": "400425"') || home.includes('"price":"400425"'));
   check('home JSON-LD "912475"', home.includes('"price": "912475"') || home.includes('"price":"912475"'));
   check('home JSON-LD "1833975"', home.includes('"price": "1833975"') || home.includes('"price":"1833975"'));
+  check('home JSON-LD "279000"', home.includes('"price": "279000"') || home.includes('"price":"279000"'));
+  check('home JSON-LD "549000"', home.includes('"price": "549000"') || home.includes('"price":"549000"'));
   const bogota = leer("dist/ciberseguridad-bogota/index.html");
   check('Bogotá titular "Siete servicios"', bogota.includes("Siete servicios"));
   check('Bogotá sin "Seis servicios"', !bogota.includes("Seis servicios"));
@@ -156,6 +161,9 @@ const llms = leer("public/llms.txt");
 check("llms.txt con los 3 planes", [400425, 912475, 1833975].every((n) => llms.includes(fmt(n))));
 check("llms.txt sin precios viejos", !contieneViejo(llms));
 
+check("llms.txt unipersonales 279/549 + salvedad", llms.includes(fmt(279000)) && llms.includes(fmt(549000)) && llms.includes("no aplica a estos paquetes"));
+const searchJs = leer("functions/.well-known/search.js");
+check("search.js unipersonales 279/549 + salvedad", searchJs.includes(fmt(279000)) && searchJs.includes(fmt(549000)) && searchJs.includes("no aplica a estos paquetes"));
 console.log(`\n${checks - failures}/${ESPERADOS_TOTAL} comprobaciones PASS (${checks} ejecutadas, ${incompleto} sin ejecutar).`);
 if (incompleto || checks !== ESPERADOS_TOTAL) {
   console.log("INCOMPLETO_NO_CONSTA — sin build verificado no hay PASS ni despliegue.");

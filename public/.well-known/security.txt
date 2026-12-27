@@ -1,5 +1,5 @@
 Contact: mailto:jefqconsultor@gmail.com
 Preferred-Languages: es
 Canonical: https://jefq-consultor.pages.dev/.well-known/security.txt
-Policy: https://jefq-consultor.pages.dev/seguridad-autorizacion-alcance
+Policy: https://jefq-consultor.pages.dev/como-trabajamos/
 Expires: 2027-10-02T23:59:59Z
