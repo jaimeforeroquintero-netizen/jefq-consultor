@@ -9,32 +9,37 @@ const ENTRIES = [
   {
     title: "Planes, precios y promoción de lanzamiento",
     url: BASE + "/#planes",
-    text: "Precios en pesos colombianos (COP): Diagnóstico Esencial desde $400.425 COP; Evaluación PYME $912.475 COP; Seguridad Integral $1.833.975 COP; consultoría remota $123.975 COP por hora; Hardening $297.825 COP; Seguridad para IA desde $400.425 COP. Promoción de lanzamiento: el Diagnóstico Esencial pagado se abona por $400.425 COP a Evaluación PYME o Seguridad Integral si se contrata dentro de los 60 días siguientes a la entrega del informe. Aplica a los primeros 3 clientes, vigente hasta el 2 de marzo de 2027, un abono por cliente, no transferible ni acumulable.",
+    text: "Precios en pesos colombianos (COP): Diagnóstico Esencial desde $400.425 COP; Evaluación PYME $912.475 COP; Seguridad Integral $1.833.975 COP; consultoría remota $123.975 COP por hora; Hardening $297.825 COP; Seguridad para IA desde $400.425 COP; Blindaje de cuentas $279.000 COP; Unipersonal+IA $549.000 COP; la promoción de planes PYME no aplica a estos paquetes unipersonales. Promoción de lanzamiento: el Diagnóstico Esencial pagado se abona por $400.425 COP a Evaluación PYME o Seguridad Integral si se contrata dentro de los 60 días siguientes a la entrega del informe. Aplica a los primeros 3 clientes, vigente hasta el 2 de marzo de 2027, un abono por cliente, no transferible ni acumulable.",
   },
   {
     title: "Valoración en línea",
-    url: BASE + "/valoracion",
+    url: BASE + "/valoracion/",
     text: "La valoración en línea de JEFQ Consultor es orientativa y sin compromiso: ayuda a saber qué servicio se ajusta a la organización antes de contratar. Primero se hace la valoración, luego una propuesta con alcance documentado. Nada inicia sin autorización.",
   },
   {
     title: "Diagnóstico de seguridad",
-    url: BASE + "/servicios/diagnostico-seguridad",
+    url: BASE + "/servicios/diagnostico-seguridad/",
     text: "El diagnóstico de seguridad de JEFQ Consultor revisa la exposición de una PYME en Bogotá y Colombia, prioriza hallazgos y entrega informe ejecutivo, informe técnico y plan de mejora. El Diagnóstico Esencial parte desde $400.425 COP.",
   },
   {
     title: "Herramientas probadas — Trivy, Strix y garak",
-    url: BASE + "/herramientas-probadas",
+    url: BASE + "/herramientas-probadas/",
     text: "JEFQ Consultor prueba herramientas de ciberseguridad e inteligencia artificial y publica su veredicto en lenguaje claro. Trivy es un escáner gratuito y de código abierto que revisa programas, servidores, contenedores, archivos, repositorios y configuraciones buscando fallas conocidas y claves expuestas; no descubre errores nuevos ni corrige solo, y debe instalarse desde su fuente oficial. También hay veredictos de Strix y garak.",
   },
   {
     title: "Quién soy — Jaime Forero",
-    url: BASE + "/quien-soy",
+    url: BASE + "/quien-soy/",
     text: "Jaime Forero es el responsable de JEFQ Consultor, consultoría de ciberseguridad para PYMES en Colombia. Trabaja con autorización previa, alcance controlado e informes accionables para decidir.",
   },
   {
     title: "Preguntas frecuentes y contacto",
-    url: BASE + "/preguntas-frecuentes",
+    url: BASE + "/preguntas-frecuentes/",
     text: "Contacto de JEFQ Consultor: correo jefqconsultor@gmail.com y WhatsApp @JaimeByte (https://wa.me/JaimeByte). Cobertura: Bogotá y toda Colombia, atención remota. No se hacen pruebas sin autorización escrita. El cliente recibe alcance documentado, hallazgos priorizados, informe ejecutivo, informe técnico, recomendaciones y ruta de mejora.",
+  },
+  {
+    title: "Unipersonales — Blindaje de cuentas y Unipersonal+IA",
+    url: BASE + "/unipersonales/",
+    text: "Para profesionales unipersonales: Blindaje de cuentas $279.000 COP y Unipersonal+IA $549.000 COP. La promoción de planes PYME no aplica a estos paquetes. Solicita valoración en /valoracion/.",
   },
 ];
 
