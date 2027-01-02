@@ -1360,3 +1360,8 @@ img,video{max-width:100%}
 .footer-trust-access nav a, .footer .authority-links a{color:#C9C2B4}
 .footer-bottom{color:#C9C2B4}
 .footer-grid a:hover, .footer-trust-access nav a:hover, .footer .authority-links a:hover{color:#F3EDE2}
+
+/* Correcciones accesibilidad 2027-01-02: contraste enlace hero y flotante móvil compacto */
+.hero .inline-link{color:#FFD166}
+.hero .inline-link:hover{color:#FFE3A3}
+@media (max-width:680px){.whatsapp{right:12px;bottom:12px;padding:7px}.whatsapp b{display:none}}

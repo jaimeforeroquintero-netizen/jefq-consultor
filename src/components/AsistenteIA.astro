@@ -10,7 +10,7 @@
     <span class="jefq-ia-fab-label">Asistente IA</span>
   </button>
 
-  <section class="jefq-ia-panel" id="jefq-ia-panel" role="dialog" aria-label="Asistente virtual de JEFQ Consultor" hidden>
+  <section class="jefq-ia-panel" id="jefq-ia-panel" role="dialog" aria-modal="true" aria-label="Asistente virtual de JEFQ Consultor" hidden>
     <header class="jefq-ia-head">
       <span class="jefq-ia-dot" aria-hidden="true"></span>
       <div><b id="jefq-ia-head-title">Asistente JEFQ</b><small id="jefq-ia-head-sub">Asistente digital · responde en segundos</small></div>
@@ -236,7 +236,21 @@
     panel.hidden = true;
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-label', 'Abrir asistente virtual');
+    fab.focus();
   }
+
+  document.addEventListener('keydown', function (e) {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var visible = Array.prototype.filter.call(focusables, function (el) { return el.offsetParent !== null; });
+    if (!visible.length) return;
+    var first = visible[0], last = visible[visible.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
 
   fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
   closeBtn.addEventListener('click', close);
@@ -375,7 +389,8 @@
   .jefq-ia-email small a { color:#57C7A3; }
   .jefq-ia-input { display:flex; gap:8px; padding:12px 14px; border-top:1px solid rgba(42,51,66,.18); }
   .jefq-ia-input input { flex:1; min-width:0; padding:11px 13px; color:#F3EDE2; background:#10141B; border:1px solid rgba(42,51,66,.24); border-radius:10px; font-size:.85rem; outline:0; }
-  .jefq-ia-input input:focus { border-color:#57C7A3; }
+  .jefq-ia-input input:focus { border-color:#57C7A3; outline:2px solid #57C7A3; outline-offset:1px; }
+  .jefq-ia-panel :focus-visible { outline:2px solid #57C7A3; outline-offset:2px; }
   .jefq-ia-input button { display:grid; place-items:center; width:44px; height:44px; color:#14100A; background:var(--gold); border:0; border-radius:10px; cursor:pointer; }
   @media (prefers-reduced-motion: reduce) {
     .jefq-ia-typing span { animation:none; opacity:1; transform:none; }
@@ -388,7 +403,7 @@
     .jefq-ia { left:12px; bottom:12px; }
     .jefq-ia-fab-label { display:none; }
     .jefq-ia-fab { padding:13px 14px; }
-    .jefq-ia-teaser { left:12px; bottom:80px; max-width:calc(100vw - 110px); }
+    .jefq-ia-teaser { left:12px; bottom:76px; max-width:min(230px, calc(100vw - 120px)); padding:9px 11px; font-size:.74rem; }
   }
 
 .jefq-ia-fab,.jefq-ia-user,.jefq-ia-wa-btn{background:var(--gold);color:var(--on-gold)}

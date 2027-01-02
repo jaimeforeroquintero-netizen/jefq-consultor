@@ -59,3 +59,5 @@
 # sin enlaces internos; redirige a la sección de contacto de la home.
 /contacto/ /#contacto 301
 /contacto /#contacto 301
+/datos-personales/ /tratamiento-datos/ 301
+/datos-personales /tratamiento-datos/ 301
